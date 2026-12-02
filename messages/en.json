@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "title": "Top Dog — dog hotel, training and grooming in Armenia",
+    "description": "Top Dog canine complex in Merdzavan, Armavir Province: dog boarding (Standard, Comfort, VIP), dog training, daycare and grooming. Message us on WhatsApp.",
+    "ogAlt": "Top Dog canine complex in Armenia",
+    "siteName": "Top Dog"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "homeAria": "Top Dog — home",
+    "federation": "ARMENIAN CYNOLOGICAL FEDERATION",
+    "socialAria": "Social media",
+    "languageAria": "Website language",
+    "contactCta": "Get in touch",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "mainNavAria": "Main navigation",
+    "mobileNavAria": "Mobile navigation",
+    "tagline": "Life with your dog. Together.",
+    "callAria": "Call Top Dog",
+    "call": "Call us",
+    "whatsapp": "WhatsApp",
+    "addressLine1": "1139, Armenia, Merdzavan",
+    "addressLine2": "65 Aygegortsneri Street",
+    "addressFull": "65 Aygegortsneri St., Merdzavan, Armavir Province, Armenia"
+  },
+  "nav": {
+    "directions": "Services",
+    "allDirections": "All services",
+    "hotel": "Dog hotel",
+    "approach": "How we work",
+    "contact": "Contact"
+  },
+  "hero": {
+    "titleLines": [
+      "A bigger world",
+      "for your"
+    ],
+    "titleEm": "dog.",
+    "descriptionLines": [
+      "Care, training and time together.",
+      "It all starts with understanding your dog."
+    ],
+    "choose": "Explore our services",
+    "help": "Help me choose",
+    "imageAlt": "A dog by a mountain lake in Armenia"
+  },
+  "services": {
+    "heading": "What do",
+    "headingEm": "you need?",
+    "direction": "DIRECTION",
+    "artAlt": "Artistic service image",
+    "items": {
+      "training": {
+        "name": "Dog training",
+        "short": "Understand each other, at home and in the city.",
+        "description": "From a puppy’s first skills to behaviour support. We’ll start with your needs and find a suitable training direction.",
+        "points": [
+          "Puppy education and socialisation",
+          "General obedience and urban training",
+          "Behaviour support and specialised training"
+        ],
+        "note": "We’ll agree on the session format and programme once we understand your situation.",
+        "cta": "Discuss training",
+        "placeholder": "Your dog’s age and what you’d like to change or learn"
+      },
+      "hotel": {
+        "name": "Dog hotel",
+        "short": "A place for your dog while you’re away.",
+        "description": "Short and long stays at Top Dog. Tell us about your dog and travel plans, and we’ll help you choose accommodation.",
+        "points": [
+          "Three categories: Standard, Comfort and VIP",
+          "Discuss feeding, habits and care needs",
+          "Agree on dates, terms and required documents"
+        ],
+        "note": "Our team confirms availability and bookings.",
+        "cta": "Discuss a stay",
+        "placeholder": "Your dog’s breed, age and important care needs"
+      },
+      "daycare": {
+        "name": "Daycare",
+        "short": "Daytime care while you’re busy.",
+        "description": "Daytime stays at Top Dog. We’ll discuss your schedule and the care your dog needs during the day.",
+        "points": [
+          "Care during the day",
+          "Getting to know your dog’s habits and needs",
+          "Agree on a visiting schedule"
+        ],
+        "note": "We’ll discuss routines, admission requirements and the right format individually.",
+        "cta": "Find suitable daycare",
+        "placeholder": "Tell us about your dog and which days you need care."
+      },
+      "grooming": {
+        "name": "Grooming",
+        "short": "Bathing and hygiene care.",
+        "description": "Care tailored to your dog. Tell us about their breed, coat and the treatment you need.",
+        "points": [
+          "Bathing",
+          "Hygiene care",
+          "Agree on treatments before your visit"
+        ],
+        "note": "We’ll confirm treatment availability, price and appointment time.",
+        "cta": "Discuss grooming",
+        "placeholder": "Your dog’s breed, size and the care you need"
+      },
+      "education": {
+        "name": "Learning centre",
+        "short": "For people interested in working with dogs.",
+        "description": "Top Dog’s learning direction for people who want to know more about working with dogs.",
+        "points": [
+          "Tell us your area of interest and experience",
+          "Ask about the programme and learning format",
+          "Discuss participation terms with our team"
+        ],
+        "note": "Contact the learning centre team for current programmes and dates.",
+        "cta": "Ask about learning",
+        "placeholder": "What would you like to study, and do you have experience with dogs?"
+      },
+      "events": {
+        "name": "Events",
+        "short": "Come together at Top Dog.",
+        "description": "Let’s discuss your event idea and the possibility of hosting it at Top Dog.",
+        "points": [
+          "Tell us about the event and your preferred format",
+          "Share the date and approximate number of guests",
+          "We’ll discuss the venue and arrangements together"
+        ],
+        "note": "Venue availability, terms and services are agreed separately.",
+        "cta": "Discuss an event",
+        "placeholder": "What event are you planning, when and for how many people?"
+      },
+      "extras": {
+        "name": "Additional services",
+        "short": "Documents, preventive procedures, transport, care support.",
+        "description": "Support with the practical tasks of dog ownership. Tell us what you need to arrange and we’ll discuss the available options.",
+        "points": [
+          "Microchipping and veterinary documents",
+          "Vaccination and parasite treatments",
+          "Transport and travel preparation"
+        ],
+        "note": "We’ll agree on the service, procedures and documents for your specific needs.",
+        "cta": "Discuss your needs",
+        "placeholder": "What help do you need? If you’re travelling, where and when?"
+      },
+      "charity": {
+        "name": "Charity",
+        "short": "Care worth sharing.",
+        "description": "Would you like to help dogs or propose a collaboration? Share your idea with the Top Dog team.",
+        "points": [
+          "Offer help or a joint initiative",
+          "Discuss possible ways to take part",
+          "Clarify arrangements directly"
+        ],
+        "note": "We’ll discuss participation possibilities directly with our team.",
+        "cta": "Discuss participation",
+        "placeholder": "Tell us how you’d like to help or what you propose"
+      }
+    }
+  },
+  "hotel": {
+    "tabsAria": "Room photos",
+    "zoom": "Enlarge the room photo",
+    "photoDialogAria": "Top Dog room photo",
+    "viewRooms": "View the rooms",
+    "rooms": {
+      "vip": {
+        "label": "VIP · Top Dog",
+        "alt": "VIP room at Top Dog"
+      },
+      "comfort": {
+        "label": "Comfort · Top Dog",
+        "alt": "Comfort room at Top Dog"
+      },
+      "standard": {
+        "label": "Standard · Top Dog",
+        "alt": "Standard room at Top Dog"
+      }
+    },
+    "titleLines": [
+      "You have plans.",
+      "Your dog has"
+    ],
+    "titleEm": "Top Dog.",
+    "description": "A hotel for short and long stays. Tell us about your dog and your travel dates, and we’ll help you choose a suitable option.",
+    "optionsAria": "Accommodation categories",
+    "note": "We’ll discuss room categories, feeding and care needs before arrival.",
+    "cta": "Discuss a stay",
+    "daycareCta": "Only need daytime care?"
+  },
+  "approach": {
+    "heading": "First, your dog.",
+    "headingEm": "Then, a plan.",
+    "steps": [
+      {
+        "title": "You tell us",
+        "text": "What you need, what your dog is like and what you want to achieve."
+      },
+      {
+        "title": "We suggest",
+        "text": "We discuss a suitable service, format, terms and price."
+      },
+      {
+        "title": "We agree together",
+        "text": "We agree on the details, sign an agreement and decide on the next step: a session, visit or stay."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "BEFORE WE MEET",
+    "heading": "A few",
+    "headingEm": "answers.",
+    "q1": "How do I know which service I need?",
+    "a1": "Describe your situation on WhatsApp. Our team will help you choose a service and clarify the details.",
+    "q2": "How do Standard, Comfort and VIP differ?",
+    "a2all": "All categories: feeding with your dog’s own food on your schedule, fresh water, daily cleaning and disinfection, ventilation and climate control, video monitoring. Bowls are provided — no need to bring your own.",
+    "a2standard": "A compact room, metal bowls, two walks a day — morning and evening.",
+    "a2comfort": "A larger room, a soft bed, upgraded bowls, toys based on your dog’s preferences, longer walks, socialising with other dogs if compatible and with your consent.",
+    "a2vip": "A sofa and TV, upgraded bowls, toys, a personal dog handler, an individual walking and activity programme, access to the play area in line with your dog’s routine.",
+    "q3": "How can I find out the price?",
+    "a3": "We’ll discuss pricing and terms once we understand the service, format and your dog’s needs. A short message is enough to get started.",
+    "q4": "What should we discuss before a stay?",
+    "a4": "Before arrival, we’ll discuss the required documents, feeding, habits and your dog’s health needs. Please tell us about important details in advance."
+  },
+  "contact": {
+    "eyebrow": "LET’S MEET",
+    "headingLine1": "Every dog has",
+    "headingEm": "a story.",
+    "headingLine3": "Tell us yours.",
+    "textLines": [
+      "Message the Top Dog team.",
+      "Let’s start with what matters to you."
+    ],
+    "callback": "Request a call"
+  },
+  "dialogs": {
+    "closeDetails": "Close service details",
+    "closeForm": "Close contact form",
+    "closePhoto": "Close photo",
+    "detailCta": "Talk to our team"
+  },
+  "contactForm": {
+    "eyebrow": "MESSAGE TOP DOG",
+    "title": "Where shall we start?",
+    "description": "A few details will help us understand what you need.",
+    "service": "What are you interested in?",
+    "general": "Help me choose a service",
+    "dateFrom": "Arrival date",
+    "dateTo": "Departure date",
+    "room": "Room category",
+    "roomAny": "Help me choose",
+    "note": "Tell us what you need",
+    "optional": "(optional)",
+    "notePlaceholder": "For example: we have a puppy and need help with training",
+    "submit": "Continue to WhatsApp",
+    "hint": "WhatsApp will open with a prepared message. Send it to start the conversation. We’ll confirm bookings with you directly.",
+    "phone": "Or call us: +374 93 87 10 10",
+    "dateError": "Departure cannot be before arrival.",
+    "dateValidity": "Choose a date on or after arrival."
+  },
+  "callback": {
+    "title": "Call me back",
+    "description": "Enter your phone number and a convenient time to call.",
+    "phone": "Your phone number",
+    "time": "Convenient time to call (optional)",
+    "timePlaceholder": "For example: today after 18:00",
+    "submit": "Send request via WhatsApp",
+    "hint": "WhatsApp will open with your request. Tap Send in the chat so our team receives your number. We’ll agree on the call time in the conversation.",
+    "phoneError": "Enter your phone number including country code."
+  },
+  "message": {
+    "hello": "Hello, Top Dog!",
+    "interested": "I’m interested in: ",
+    "helpChoose": "Please help me choose a suitable service.",
+    "checkIn": "Arrival: ",
+    "checkOut": "Departure: ",
+    "category": "Category: ",
+    "callMe": "Please call me back.",
+    "phone": "Phone: ",
+    "time": "Preferred time: "
+  }
+}
