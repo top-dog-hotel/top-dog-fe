@@ -56,15 +56,23 @@ messages/              переводы
 Задать `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` (локально в `.env.local`, в GitHub — Settings → Secrets and variables → Actions → **Variables**).
 Без ID аналитика не подключается. События: `generate_lead` (отправка формы в WhatsApp / запрос звонка), `click_to_call`, `open_service`, `select_room`, `change_language`.
 
-## GitHub Actions (`.github/workflows/deploy.yml`)
+## GitHub Actions → AWS Lightsail (`.github/workflows/deploy.yml`)
 
 На каждый push/PR в `main`: `npm ci` → проверки → сборка → артефакт `site` (готовая папка `out/`).
-На push в `main` дополнительно — заливка на хостинг по FTP, если заданы секреты:
+На push в `main` — выкладка на сервер Lightsail через `rsync` по SSH и проверка, что `/ru/` отвечает 200.
 
-- **Secrets:** `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`
-- **Variables (необязательно):** `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_SITE_URL` (по умолчанию `https://top-dog.am`), `FTP_SERVER_DIR` (по умолчанию `./public_html/`), `FTP_PROTOCOL` (`ftps`/`ftp`), `FTP_PORT`
+**Сервер (один раз):** в браузерном SSH Lightsail выполнить `scripts/lightsail-setup.sh` (`sudo bash lightsail-setup.sh`).
+Скрипт ставит nginx, создаёт `/var/www/top-dog`, пользователя `deploy` и SSH-ключ для GitHub, в конце печатает, что вписать в GitHub.
 
-Без секретов деплой пропускается — сайт можно скачать из артефакта и залить вручную.
+**GitHub → Settings → Secrets and variables → Actions:**
+
+- Secrets: `LIGHTSAIL_HOST` (статический IP), `LIGHTSAIL_SSH_KEY` (приватный ключ из скрипта)
+- Variables (необязательно): `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_SITE_URL`, `LIGHTSAIL_USER` (`deploy`), `LIGHTSAIL_WEB_ROOT` (`/var/www/top-dog`)
+
+Без секретов шаг выкладки пропускается. Перезапуск вручную: Actions → Build & Deploy → Run workflow.
+
+**HTTPS** — после того как DNS top-dog.am смотрит на IP сервера: открыть порт 443 в Lightsail (Networking → IPv4 Firewall) и на сервере
+`sudo apt-get install -y certbot python3-certbot-nginx && sudo certbot --nginx -d top-dog.am -d www.top-dog.am`.
 
 ## Ручная заливка
 

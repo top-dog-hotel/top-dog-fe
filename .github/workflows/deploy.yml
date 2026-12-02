@@ -1,4 +1,4 @@
-name: Build & Deploy
+name: Build & Deploy to Lightsail
 
 on:
   push:
@@ -41,38 +41,51 @@ jobs:
           retention-days: 14
 
   deploy:
-    name: Deploy to hosting (FTP)
+    name: Deploy to AWS Lightsail
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     env:
-      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      HOST: ${{ secrets.LIGHTSAIL_HOST }}
+      SSH_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+      DEPLOY_USER: ${{ vars.LIGHTSAIL_USER || 'deploy' }}
+      WEB_ROOT: ${{ vars.LIGHTSAIL_WEB_ROOT || '/var/www/top-dog' }}
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: out/
-
-      - name: Check FTP secrets
-        id: ftp
+      - name: Check secrets
+        id: cfg
         run: |
-          if [ -z "$FTP_SERVER" ]; then
-            echo "FTP secrets are not set — skipping deploy. The built site is available as the 'site' artifact."
+          if [ -z "$HOST" ] || [ -z "$SSH_KEY" ]; then
+            echo "::warning::LIGHTSAIL_HOST / LIGHTSAIL_SSH_KEY are not set — deploy skipped. Built site is in the 'site' artifact."
             echo "enabled=false" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Upload via FTP
-        if: steps.ftp.outputs.enabled == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - uses: actions/download-artifact@v4
+        if: steps.cfg.outputs.enabled == 'true'
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          port: ${{ vars.FTP_PORT || 21 }}
-          local-dir: ./out/
-          server-dir: ${{ vars.FTP_SERVER_DIR || './public_html/' }}
-          dangerous-clean-slate: false
+          name: site
+          path: out/
+
+      - name: Configure SSH
+        if: steps.cfg.outputs.enabled == 'true'
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 15 -H "$HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload site (rsync)
+        if: steps.cfg.outputs.enabled == 'true'
+        run: |
+          rsync -az --delete-after --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            out/ "$DEPLOY_USER@$HOST:$WEB_ROOT/"
+
+      - name: Smoke test
+        if: steps.cfg.outputs.enabled == 'true'
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "http://$HOST/ru/")
+          echo "GET http://$HOST/ru/ -> $code"
+          test "$code" = "200"
