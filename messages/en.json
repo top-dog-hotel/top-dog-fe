@@ -1,0 +1,603 @@
+{
+  "common": {
+    "skip": "Skip to content",
+    "federation": "Armenian Cynological Federation",
+    "navLabel": "Services",
+    "langLabel": "Language",
+    "menu": "Menu",
+    "menuLabel": "Menu",
+    "nav": {
+      "training": "Training",
+      "hotel": "Dog hotel",
+      "daycare": "Daycare",
+      "grooming": "Grooming",
+      "contact": "Contacts",
+      "home": "Home"
+    },
+    "contactBtn": "Contact us",
+    "whatsapp": "Message on WhatsApp",
+    "call": "Call",
+    "callback": "Request a call",
+    "more": "Learn more",
+    "discuss": "Discuss",
+    "alsoTitle": "Also at Top Dog",
+    "slogan": "You have plans. Your dog has Top Dog.",
+    "footer": {
+      "directions": "Services",
+      "also": "Also at Top Dog",
+      "contacts": "Contacts"
+    },
+    "rights": "Top Dog Armenian Cynological Federation",
+    "address": {
+      "label": "Address",
+      "lines": "65 Aygegortsneri Street\nMerdzavan, Armavir Province, Armenia",
+      "map": "Open in Maps",
+      "short": "65 Aygegortsneri Street, Merdzavan"
+    },
+    "phonesLabel": "Phones",
+    "emailLabel": "Email",
+    "socialLabel": "Social",
+    "close": "Close",
+    "contactSection": {
+      "eyebrow": "Let’s get acquainted",
+      "title": "Every dog <em>has a story.</em> Tell us yours.",
+      "lead": "Write to the Top Dog team. We’ll start with what matters to you."
+    },
+    "ctaBand": {
+      "eyebrow": "Top Dog",
+      "title": "Shall we talk <em>about your dog?</em>",
+      "lead": "Message us on WhatsApp — we’ll reply and suggest the next step."
+    },
+    "related": {
+      "eyebrow": "Also at Top Dog",
+      "title": "One complex. <em>One team.</em>",
+      "lead": "When training, boarding, daycare and grooming happen in one place, your dog doesn’t have to get used to new people and rules every time. Our team knows its character, diet and habits — and picks up exactly where it left off."
+    }
+  },
+  "services": {
+    "training": {
+      "name": "Training",
+      "short": "From a puppy’s first commands to behaviour correction and specialist programmes.",
+      "price": "from 10,000 ֏ per session",
+      "alt": "A trainer working with a shepherd dog"
+    },
+    "hotel": {
+      "name": "Dog hotel",
+      "short": "Standard, Comfort and VIP rooms for short and long stays.",
+      "price": "from 10,000 ֏ per day",
+      "alt": "A retriever resting on a dog bed"
+    },
+    "daycare": {
+      "name": "Daycare",
+      "short": "Walks, play and time with other dogs while you’re busy.",
+      "price": "from 8,000 ֏ per day",
+      "alt": "Two dogs playing together"
+    },
+    "grooming": {
+      "name": "Grooming",
+      "short": "Bathing and hygiene care tailored to breed and coat.",
+      "price": "Price agreed with the groomer",
+      "alt": "A groomer brushing a poodle"
+    },
+    "education": {
+      "name": "Learning centre",
+      "short": "For people interested in working with dogs.",
+      "alt": "A learning centre session"
+    },
+    "events": {
+      "name": "Events",
+      "short": "Come together at Top Dog.",
+      "alt": "Dogs with their owners at an event"
+    },
+    "extras": {
+      "name": "Additional services",
+      "short": "Documents, microchipping, transport and help arranging preventive care.",
+      "alt": "A dog’s veterinary passport"
+    },
+    "charity": {
+      "name": "Charity",
+      "short": "Care worth sharing.",
+      "alt": "A dog supported by Top Dog"
+    }
+  },
+  "form": {
+    "eyebrow": "Top Dog",
+    "title": "Where shall we start?",
+    "desc": "A few details will help us get oriented.",
+    "service": "What are you interested in?",
+    "general": "Help me choose a service",
+    "from": "Arrival date",
+    "to": "Departure date",
+    "room": "Room category",
+    "roomAny": "Help me choose",
+    "note": "Tell us about your dog and goal",
+    "optional": "(optional)",
+    "notePlaceholder": "For example: Labrador, 2 years old, needs a hotel over the holidays",
+    "submit": "Continue to WhatsApp",
+    "hint": "WhatsApp will open with a prepared message. Send it to start the conversation. We’ll confirm bookings with you directly.",
+    "orCall": "Or call",
+    "cbTitle": "Call me back",
+    "cbDesc": "Enter your phone number and a convenient time to call.",
+    "cbPhone": "Your phone number",
+    "cbTime": "Convenient time to call",
+    "cbTimePlaceholder": "For example: today after 18:00",
+    "cbSubmit": "Send request via WhatsApp",
+    "cbHint": "WhatsApp will open with your request. Tap “Send” in the chat so our team receives your number.",
+    "msg": {
+      "hello": "Hello, Top Dog!",
+      "interest": "I’m interested in: ",
+      "help": "Please help me choose the right service.",
+      "from": "Arrival: ",
+      "to": "Departure: ",
+      "room": "Category: ",
+      "callme": "Please call me back.",
+      "phone": "Phone: ",
+      "time": "Preferred time: ",
+      "err_dates": "Departure cannot be before arrival.",
+      "err_phone": "Enter your phone number including country code."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Top Dog — canine centre near Yerevan: training, dog hotel, daycare",
+      "description": "Dog training, a dog hotel with Standard, Comfort and VIP rooms, daycare and grooming on our own grounds in Merdzavan, near Yerevan. Armenian Cynological Federation.",
+      "ogAlt": "A dog by a mountain lake in Armenia"
+    },
+    "hero": {
+      "eyebrow": "Canine centre · Merdzavan, near Yerevan",
+      "title": "Everything your dog needs. <em>In one place.</em>",
+      "lead": "Training, boarding, daycare and grooming — on our own grounds, with one team that knows your dog.",
+      "alt": "A dog by a mountain lake in Armenia",
+      "cta": "Choose a service",
+      "cta2": "Message on WhatsApp",
+      "facts": [
+        "Armenian Cynological Federation",
+        "Video monitoring",
+        "Photo & video updates",
+        "Our own grounds"
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Top Dog",
+      "title": "One complex. <em>One team.</em>",
+      "text": "When training, boarding, daycare and grooming happen in one place, your dog doesn’t have to get used to new people and rules every time. Our team knows its character, diet and habits — and picks up exactly where it left off.",
+      "items": [
+        {
+          "title": "Professional dog training",
+          "text": "Top Dog is built on the Armenian Cynological Federation. Your dog is in the hands of professional trainers."
+        },
+        {
+          "title": "Watched over",
+          "text": "Video monitoring across the complex, plus photos and videos of your dog about every two days and on request."
+        },
+        {
+          "title": "Our own grounds",
+          "text": "A 1,000 m² walking area within a 2,300 m² complex."
+        },
+        {
+          "title": "Your dog, your rules",
+          "text": "We agree on diet, routine, walks and health needs with you in advance."
+        }
+      ]
+    },
+    "directions": {
+      "eyebrow": "Services",
+      "title": "What does <em>your dog need?</em>",
+      "lead": "Training, boarding, daycare and grooming — on our own grounds, with one team that knows your dog."
+    },
+    "hotel": {
+      "eyebrow": "Dog hotel",
+      "title": "You have plans. <em>Your dog has Top Dog.</em>",
+      "lead": "A hotel for short and long stays. Tell us about your dog and your travel dates, and we’ll help you choose the right option.",
+      "caption": "VIP · Top Dog",
+      "alt": "A VIP room at the Top Dog hotel",
+      "rooms": [
+        {
+          "name": "Standard",
+          "text": "Compact room, two walks a day",
+          "price": "10,000 ֏ / day"
+        },
+        {
+          "name": "Comfort",
+          "text": "Larger room, soft bed, longer walks",
+          "price": "15,000 ֏ / day"
+        },
+        {
+          "name": "VIP",
+          "text": "Sofa and TV, a personal dog handler, play-area access",
+          "price": "20,000 ֏ / day"
+        }
+      ],
+      "cta": "Explore the hotel"
+    },
+    "steps": {
+      "eyebrow": "How we work",
+      "title": "Dog first. <em>Then the programme.</em>",
+      "items": [
+        {
+          "title": "You tell us",
+          "text": "What you need, what your dog is like and what you want to achieve."
+        },
+        {
+          "title": "We suggest",
+          "text": "We discuss a suitable service, format, terms and price."
+        },
+        {
+          "title": "We agree together",
+          "text": "We agree on the details, sign an agreement and decide on the next step: a session, visit or stay."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "A few <em>answers.</em>",
+      "items": [
+        {
+          "q": "How do I know which service I need?",
+          "a": "Describe your situation on WhatsApp. Our team will help you choose a service and clarify the details."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "Starting prices are listed on each service page. We’ll confirm the exact price once we know the format and your dog’s needs."
+        },
+        {
+          "q": "Where are you located?",
+          "a": "In Merdzavan village, just west of Yerevan: 65 Aygegortsneri Street. Transfer within Yerevan can be arranged."
+        },
+        {
+          "q": "What should we discuss before a stay?",
+          "a": "Before arrival, we’ll discuss the required documents, feeding, habits and your dog’s health needs. Please tell us about important details in advance."
+        }
+      ]
+    }
+  },
+  "pages": {
+    "training": {
+      "meta": {
+        "title": "Dog training near Yerevan — Top Dog",
+        "description": "Puppy course, general obedience, urban dog course, behaviour correction, agility and group classes. Prices and booking.",
+        "ogAlt": "A trainer working with a shepherd dog"
+      },
+      "hero": {
+        "eyebrow": "Training",
+        "title": "Understand each other. <em>At home and in the city.</em>",
+        "lead": "Top Dog’s trainers work with dogs from a puppy’s first skills to behaviour correction and specialist programmes. We start with a single session to assess your dog and choose the right programme for your goal.",
+        "alt": "A trainer working with a shepherd dog",
+        "cta": "Book a first session",
+        "chip": "First session — 30,000 ֏"
+      },
+      "steps": {
+        "eyebrow": "Training",
+        "title": "How training <em>works</em>",
+        "items": [
+          {
+            "title": "Getting to know you",
+            "text": "A single session where the trainer assesses your dog and your goal."
+          },
+          {
+            "title": "Programme",
+            "text": "We choose the course and format: at Top Dog, at your home or in the city."
+          },
+          {
+            "title": "Sessions",
+            "text": "The trainer works with your dog and shows you how to reinforce the skills."
+          }
+        ]
+      },
+      "faq": {
+        "eyebrow": "Questions",
+        "title": "A few <em>answers.</em>",
+        "items": [
+          {
+            "q": "At what age can we start?",
+            "a": "There is a dedicated puppy course. Group classes accept dogs from 3.5 months once vaccinations are complete."
+          },
+          {
+            "q": "Where do sessions take place?",
+            "a": "On the Top Dog grounds. The general and puppy courses can be held at your home; the urban dog course takes place in Yerevan."
+          },
+          {
+            "q": "One-to-one or in a group?",
+            "a": "In a group, the trainer’s attention is shared between participants — a good format for basic skills. For difficult behaviour and specialist goals, one-to-one sessions work better."
+          }
+        ]
+      },
+      "list": {
+        "eyebrow": "Programmes",
+        "title": "Matched to your goal <em>and your dog.</em>",
+        "items": [
+          {
+            "title": "Single session",
+            "text": "Assessment and programme selection. Transfer included.",
+            "price": "30,000 ֏"
+          },
+          {
+            "title": "Puppy course",
+            "text": "20 days: first skills, socialisation and good habits.",
+            "price": "300,000 ֏ at Top Dog · 400,000 ֏ at your home"
+          },
+          {
+            "title": "General obedience course",
+            "text": "Obedience and control. At Top Dog or at your home.",
+            "price": "400,000 ֏"
+          },
+          {
+            "title": "Urban dog course",
+            "text": "Calm behaviour in the city. Sessions take place in Yerevan.",
+            "price": "500,000 ֏"
+          },
+          {
+            "title": "Behaviour correction",
+            "text": "An individual 20-day programme.",
+            "price": "600,000 ֏"
+          },
+          {
+            "title": "Agility",
+            "text": "Obstacle course on the Top Dog grounds.",
+            "price": "400,000 ֏"
+          },
+          {
+            "title": "Group classes",
+            "text": "From 3.5 months, once vaccinations are complete. Ask us on WhatsApp for the group schedule.",
+            "price": "10,000 ֏ per class"
+          },
+          {
+            "title": "Specialist training",
+            "text": "Protection dog and search training.",
+            "price": "from 1,000,000 ֏"
+          }
+        ],
+        "note": "Additional decoy helper — 20,000 ֏ per session, by arrangement."
+      }
+    },
+    "hotel": {
+      "meta": {
+        "title": "Dog hotel near Yerevan — Standard, Comfort, VIP | Top Dog",
+        "description": "Dog boarding in Standard, Comfort and VIP rooms: walks, feeding on your schedule, video monitoring, photos and videos. From 10,000 ֏ per day.",
+        "ogAlt": "A retriever resting on a dog bed"
+      },
+      "hero": {
+        "eyebrow": "Dog hotel",
+        "title": "You have plans. <em>Your dog has Top Dog.</em>",
+        "lead": "Short or long stays in Standard, Comfort and VIP rooms. We feed your dog’s own food on its usual schedule, take it for walks, control the climate in every room and send you photos and videos.",
+        "alt": "A retriever resting on a dog bed",
+        "cta": "Book a stay",
+        "chip": "from 10,000 ֏ per day"
+      },
+      "steps": {
+        "eyebrow": "Dog hotel",
+        "title": "How a stay <em>works</em>",
+        "items": [
+          {
+            "title": "Booking",
+            "text": "Dates, room category and your dog’s needs. We confirm once availability is checked."
+          },
+          {
+            "title": "Check-in",
+            "text": "We go over documents, diet, habits and health, and take in your dog’s belongings."
+          },
+          {
+            "title": "The stay",
+            "text": "Walks, routine and our team’s care. You receive photos and videos."
+          },
+          {
+            "title": "Check-out",
+            "text": "We return your dog and its belongings — here or by transfer to you."
+          }
+        ]
+      },
+      "faq": {
+        "eyebrow": "Questions",
+        "title": "A few <em>answers.</em>",
+        "items": [
+          {
+            "q": "What do we need for check-in?",
+            "a": "We’ll share the list of documents and vaccination requirements when you book. Bring your dog’s usual food and tell us about anything important."
+          },
+          {
+            "q": "Can several dogs stay together?",
+            "a": "Two dogs can share a VIP room, as long as we’re sure they won’t clash or compete over territory, bowls or the sofa. The price is per dog."
+          },
+          {
+            "q": "My dog needs special care",
+            "a": "If your dog needs extra attention due to behaviour or a chronic condition, Comfort or VIP is the right choice. We agree the monitoring plan in advance."
+          },
+          {
+            "q": "How will I know how my dog is doing?",
+            "a": "We send photos and videos of walks and play about every two days and on request. The complex is under video monitoring; camera access is for our team only."
+          }
+        ]
+      },
+      "rooms": {
+        "eyebrow": "Rooms",
+        "title": "Three categories. <em>One standard of care.</em>",
+        "items": [
+          {
+            "id": "standard",
+            "name": "Standard",
+            "price": "10,000 ֏ / day",
+            "alt": "A Standard room at Top Dog",
+            "features": [
+              "Compact room",
+              "Two walks a day — morning and evening",
+              "A resting place and metal bowls"
+            ],
+            "cta": "Book a stay Standard"
+          },
+          {
+            "id": "comfort",
+            "name": "Comfort",
+            "price": "15,000 ֏ / day",
+            "alt": "A Comfort room at Top Dog",
+            "features": [
+              "More spacious than Standard",
+              "A soft bed and upgraded bowls",
+              "Toys based on your dog’s preferences",
+              "Longer walks",
+              "Socialising with other dogs if compatible and with your consent"
+            ],
+            "cta": "Book a stay Comfort"
+          },
+          {
+            "id": "vip",
+            "name": "VIP",
+            "price": "20,000 ֏ / day",
+            "alt": "A VIP room at Top Dog",
+            "features": [
+              "Sofa and TV",
+              "Upgraded bowls and toys based on your dog’s preferences",
+              "A personal dog handler",
+              "An individual walking and activity programme",
+              "Access to the play area in line with your dog’s routine",
+              "Stays of 10 days or more: a bath and coat brushing before departure, on us"
+            ],
+            "cta": "Book a stay VIP"
+          }
+        ]
+      },
+      "all": {
+        "eyebrow": "Rooms",
+        "title": "In every room",
+        "items": [
+          "Ventilation and climate control",
+          "Fresh water, daily cleaning and disinfection",
+          "Your dog’s own food on your schedule",
+          "Bowls are provided — no need to bring your own",
+          "Home-cooked food to your recipe by arrangement, at extra cost",
+          "Individual walks without contact with other dogs, on request",
+          "Video monitoring; photos and videos about every two days and on request"
+        ],
+        "transfer": {
+          "title": "Transfer",
+          "text": "Within Yerevan: 5,000 ֏ one way, 10,000 ֏ round trip. For stays of 60,000 ֏ or more, the round trip within Yerevan is free. Outside Yerevan — by arrangement."
+        }
+      }
+    },
+    "daycare": {
+      "meta": {
+        "title": "Dog daycare near Yerevan — Top Dog",
+        "description": "Daytime dog care: walks, play and socialising. Single visits and passes from 8,000 ֏ per day.",
+        "ogAlt": "Two dogs playing together"
+      },
+      "hero": {
+        "eyebrow": "Daycare",
+        "title": "Daytime care <em>while you’re busy.</em>",
+        "lead": "Your dog spends the day at Top Dog: walks, play, exercise and time with compatible dogs. No overnight stay — by evening it’s back home.",
+        "alt": "Two dogs playing together",
+        "cta": "Sign up",
+        "chip": "Single visit — 12,000 ֏"
+      },
+      "faq": {
+        "eyebrow": "Questions",
+        "title": "A few <em>answers.</em>",
+        "items": [
+          {
+            "q": "When can I drop off and pick up?",
+            "a": "We agree drop-off times and the daily routine when you sign up."
+          },
+          {
+            "q": "Is daycare right for my dog?",
+            "a": "Tell us about your dog’s character and habits, and we’ll suggest a group or individual format."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Passes",
+        "title": "The more often, <em>the better the price.</em>",
+        "lead": "An individual format is possible. Transfer by arrangement.",
+        "items": [
+          {
+            "days": "2 days a week",
+            "total": "80,000 ֏",
+            "visits": "8 visits",
+            "per": "10,000 ֏ per visit"
+          },
+          {
+            "days": "3 days a week",
+            "total": "108,000 ֏",
+            "visits": "12 visits",
+            "per": "9,000 ֏ per visit"
+          },
+          {
+            "days": "4 days a week",
+            "total": "136,000 ֏",
+            "visits": "16 visits",
+            "per": "8,500 ֏ per visit"
+          },
+          {
+            "days": "5 days a week",
+            "total": "160,000 ֏",
+            "visits": "20 visits",
+            "per": "8,000 ֏ per visit"
+          }
+        ]
+      },
+      "day": {
+        "eyebrow": "Daycare",
+        "title": "A day at Top Dog",
+        "items": [
+          "Walks and exercise",
+          "Play and socialising with compatible dogs",
+          "Attention to your dog’s habits and needs",
+          "An introduction and schedule agreed in advance"
+        ]
+      }
+    },
+    "grooming": {
+      "meta": {
+        "title": "Dog grooming near Yerevan — Top Dog",
+        "description": "Bathing and hygiene care tailored to breed and coat. Book via WhatsApp.",
+        "ogAlt": "A groomer brushing a poodle"
+      },
+      "hero": {
+        "eyebrow": "Grooming",
+        "title": "Bathing <em>and hygiene care.</em>",
+        "lead": "Care tailored to your dog’s breed, coat and character. Send us a photo of the coat and tell us what’s needed — the groomer will agree the scope, price and time.",
+        "alt": "A groomer brushing a poodle",
+        "cta": "Book grooming",
+        "chip": "Price agreed with the groomer"
+      },
+      "steps": {
+        "eyebrow": "Grooming",
+        "title": "How to <em>book</em>",
+        "items": [
+          {
+            "title": "Photo and breed",
+            "text": "Send a photo of the coat and tell us about your dog."
+          },
+          {
+            "title": "Agreement",
+            "text": "The groomer confirms the procedure, price and time."
+          },
+          {
+            "title": "Visit",
+            "text": "Come to Top Dog — or combine grooming with a stay."
+          }
+        ]
+      },
+      "list": {
+        "eyebrow": "Services",
+        "title": "Clean <em>and cared for.</em>",
+        "items": [
+          {
+            "title": "Bathing",
+            "text": "Suited to your dog’s coat type."
+          },
+          {
+            "title": "Brushing",
+            "text": "De-shedding and coat care."
+          },
+          {
+            "title": "Haircut",
+            "text": "Style and scope agreed with the groomer."
+          },
+          {
+            "title": "Hygiene care",
+            "text": "Procedures agreed with the groomer."
+          }
+        ],
+        "note": "VIP stays of 10 days or more include a bath and coat brushing before departure, on us."
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "top-dog-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Top Dog — сайт кинологического комплекса (Next.js, статический экспорт, HY/RU/EN)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve@latest out",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && node scripts/check-messages.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "@next/third-parties": "^16.5.0",
+    "next": "^16.5.0",
+    "next-intl": "^4.16.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "typescript": "^6.0.3"
+  }
+}
