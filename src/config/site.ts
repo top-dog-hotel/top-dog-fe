@@ -43,10 +43,13 @@ export const siteConfig = {
     country: 'AM',
   },
 
+  /** Точка на карте (кнопка «Открыть на карте») */
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aygegortsneri+65%2C+Merdzavan%2C+Armenia',
+
   social: [
     { id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${whatsappNumber}` },
-    { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/people/Top-Dog/100030340702333/' },
     { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/top_dog.am/' },
+    { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/people/Top-Dog/100030340702333/' },
     { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@top-dogam' },
   ] satisfies SocialLink[],
 } as const;

@@ -1,43 +1,35 @@
-import { use } from 'react';
-import { useTranslations } from 'next-intl';
+import type { Metadata } from 'next';
+import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
-import type { Locale } from '@/i18n/routing';
-import { DialogProvider } from '@/components/dialogs/DialogContext';
-import { DialogHost } from '@/components/dialogs/DialogHost';
-import { TopBar } from '@/components/layout/TopBar';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { MobileContactBar } from '@/components/layout/MobileContactBar';
-import { Hero } from '@/components/sections/Hero';
-import { Services } from '@/components/sections/Services';
-import { Hotel } from '@/components/sections/Hotel';
-import { Approach } from '@/components/sections/Approach';
-import { Faq } from '@/components/sections/Faq';
-import { Contact } from '@/components/sections/Contact';
+import { routing, type Locale } from '@/i18n/routing';
+import { getContent } from '@/content';
+import { buildPageMetadata } from '@/lib/seo';
+import { PageShell } from '@/components/PageShell';
+import { Hero, Why, Directions, HotelBand, Steps, Faq } from '@/components/sections';
 
-export default function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = use(params);
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const m = await getContent(locale);
+  return buildPageMetadata(locale, '', m.home.meta);
+}
+
+export default async function HomePage({ params }: Props) {
+  const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  const t = useTranslations('common');
+  const m = await getContent(locale);
+  const h = m.home;
 
   return (
-    <DialogProvider>
-      <a className="skip-link" href="#main">
-        {t('skip')}
-      </a>
-      <TopBar />
-      <Header />
-      <main id="main">
-        <Hero />
-        <Services />
-        <Hotel />
-        <Approach />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-      <MobileContactBar />
-      <DialogHost />
-    </DialogProvider>
+    <PageShell locale={locale} m={m} path="" topic="general">
+      <Hero hero={h.hero} image="hero" topic="general" />
+      <Why why={h.why} />
+      <Directions locale={locale} head={h.directions} c={m.common} services={m.services} />
+      <HotelBand locale={locale} hotel={h.hotel} />
+      <Steps steps={h.steps} />
+      <Faq faq={h.faq} />
+    </PageShell>
   );
 }

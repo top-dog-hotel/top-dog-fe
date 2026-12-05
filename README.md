@@ -14,42 +14,51 @@ npm run build                # готовый сайт в out/
 npm start                    # посмотреть out/ локально
 ```
 
-## Адреса
+## Адреса (15 страниц)
 
-- `/hy/`, `/ru/`, `/en/` — три языковые версии
+- `/hy/`, `/ru/`, `/en/` — главная на трёх языках
+- `/{язык}/training/`, `/{язык}/hotel/`, `/{язык}/daycare/`, `/{язык}/grooming/` — страницы направлений: на них удобно вести рекламу
 - `/` — переадресация по языку браузера (по умолчанию `ru`, меняется в `src/i18n/routing.ts`)
 - `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` — генерируются при сборке
+
+## Дизайн
+
+Версия v2 (23.11.2026): Top Dog — комплекс, а не только гостиница. Чёрный / молочный / латунь,
+шрифты Cormorant Garamond + Manrope, для армянского — Noto Serif/Sans Armenian (файлы в `public/fonts/`).
+Все стили — `src/app/globals.css`. Фото — `public/assets/*-800.webp` и `*-1600.webp` (3:2).
 
 ## Где что менять
 
 | Что | Где |
 |---|---|
-| Телефоны, WhatsApp, почта, адрес, соцсети | `src/config/site.ts` — единственное место |
-| Тексты сайта | `messages/ru.json`, `messages/hy.json`, `messages/en.json` (ключи во всех трёх одинаковые — проверяет `npm run check`) |
-| Title / description / OG | `messages/*.json` → `meta` |
-| Направления (список, картинки) | `src/data/services.ts` + тексты в `messages` → `services.items` |
-| Номера гостиницы | `src/data/rooms.ts` |
-| Картинка для соцсетей (1200×630) | `public/og-image.jpg` |
+| Телефоны, WhatsApp, почта, адрес, карта, соцсети | `src/config/site.ts` — единственное место |
+| Тексты, цены, вопросы-ответы | `messages/ru.json`, `messages/hy.json`, `messages/en.json` (ключи во всех трёх одинаковые — проверяет `npm run check`). `<em>…</em>` — курсивная часть заголовка |
+| Title / description страниц | `messages/*.json` → `home.meta`, `pages.<направление>.meta` |
+| Картинки для соцсетей (1200×630) | `public/assets/og-hy.jpg`, `og-ru.jpg`, `og-en.jpg` |
+
+Факты для клиентов (цены, условия) сверяются с базой проекта: kb/01_КЛИЕНТАМ.md.
 
 ## Структура
 
 ```
 src/
-  app/                 маршруты: [locale]/layout (meta, hreflang, JSON-LD, GA), [locale]/page, sitemap, robots
+  app/                 [locale]/layout (lang, JSON-LD, GA), [locale]/page (главная),
+                       [locale]/{training,hotel,daycare,grooming}/page, sitemap, robots, not-found
+  content/             типы текстов и чтение messages на сервере
   components/
-    layout/            TopBar, Header, MobileMenu, LanguageSwitcher, Footer, MobileContactBar
-    sections/          Hero, Services, ServiceCard, Hotel, Approach, Faq, Contact
-    dialogs/           DialogContext (состояние), DialogHost + по компоненту на каждое окно
-    ui/                Modal, ContactButton, PhoneLink, иконки
-    analytics/, seo/   Google Analytics 4, JSON-LD
+    PageShell.tsx      шапка, меню, контакты, подвал, нижняя панель на телефоне
+    sections.tsx       блоки главной и общие: первый экран, направления, шаги, вопросы, призыв
+    blocks.tsx         блоки направлений: цены, номера, абонементы
+    DirectionPage.tsx  сборка страницы направления + её meta
+    SiteInteractive.tsx  единственный клиентский компонент: меню, появление блоков, окна заявки, события GA
+    layout.tsx, ui.tsx шапка/подвал/контакты, мелкие элементы
   config/site.ts       контакты и настройки
-  data/                направления и номера
-  lib/                 whatsapp.ts (сборка сообщения), analytics.ts (события GA), seo.ts
-  i18n/                next-intl: routing, request, navigation
-messages/              переводы
+  lib/                 whatsapp.ts (текст сообщения), analytics.ts (события GA), seo.ts (meta, hreflang, JSON-LD)
+messages/              тексты на трёх языках
 ```
 
-Принципы: каждый компонент отвечает за одно (S); новое направление/окно добавляется данными и новым компонентом без правки существующих (O); компоненты зависят от абстракций — `useDialogs()`, `trackEvent()`, `siteConfig` — а не от конкретной реализации (D).
+Страницы рендерятся на сервере в готовый HTML; кнопки размечены `data-contact` / `data-callback` / `data-room`,
+а `SiteInteractive` ловит нажатия — поэтому на странице почти нет JavaScript.
 
 ## Google Analytics 4
 

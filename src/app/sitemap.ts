@@ -1,16 +1,21 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
-import { localeUrl } from '@/lib/seo';
+import { pageUrl } from '@/lib/seo';
+import { DIRECTION_IDS } from '@/content/types';
 
 export const dynamic = 'force-static';
 
+/** Главная и 4 направления на трёх языках — 15 адресов, у каждого ссылки на другие языки */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(routing.locales.map((l) => [l, localeUrl(l)]));
-  return routing.locales.map((locale) => ({
-    url: localeUrl(locale),
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: locale === routing.defaultLocale ? 1 : 0.9,
-    alternates: { languages },
-  }));
+  const paths = ['', ...DIRECTION_IDS];
+  return paths.flatMap((path) => {
+    const languages = Object.fromEntries(routing.locales.map((l) => [l, pageUrl(l, path)]));
+    return routing.locales.map((locale) => ({
+      url: pageUrl(locale, path),
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: path === '' ? (locale === routing.defaultLocale ? 1 : 0.9) : 0.8,
+      alternates: { languages },
+    }));
+  });
 }
