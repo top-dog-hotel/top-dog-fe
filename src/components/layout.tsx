@@ -205,6 +205,9 @@ export function Footer({ locale, c, services }: { locale: Locale; c: CommonText;
                   <a href={href(locale, id)}>{services[id].name}</a>
                 </li>
               ))}
+              <li>
+                <a href={href(locale, 'gallery')}>{c.nav.gallery}</a>
+              </li>
             </ul>
           </div>
           <div>
