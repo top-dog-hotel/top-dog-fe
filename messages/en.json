@@ -66,7 +66,7 @@
       "name": "Dog hotel",
       "short": "Standard, Comfort, VIP and Home rooms for short and long stays.",
       "price": "from 10,000 ֏ per day",
-      "alt": "A chow chow resting in a Top Dog room"
+      "alt": "A Spitz on the sofa in a VIP room"
     },
     "daycare": {
       "name": "Daycare",
@@ -365,13 +365,13 @@
       "meta": {
         "title": "Dog hotel near Yerevan from 10,000 ֏ | Top Dog",
         "description": "Dog boarding in Standard, Comfort, VIP and Home rooms: walks, feeding on your schedule, video monitoring, photos and videos. From 10,000 ֏ per day.",
-        "ogAlt": "A chow chow resting in a Top Dog room"
+        "ogAlt": "A Spitz on the sofa in a VIP room"
       },
       "hero": {
         "eyebrow": "Dog hotel",
         "title": "You have plans. <em>Your dog has Top Dog.</em>",
         "lead": "Short or long stays in Standard, Comfort, VIP and Home rooms. We feed your dog’s own food on its usual schedule, take it for walks, control the climate in every room and send you photos and videos.",
-        "alt": "A chow chow resting in a Top Dog room",
+        "alt": "A Spitz on the sofa in a VIP room",
         "cta": "Book a stay",
         "chip": "from 10,000 ֏ per day"
       },
