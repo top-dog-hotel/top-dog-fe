@@ -63,20 +63,20 @@
     },
     "hotel": {
       "name": "Dog hotel",
-      "short": "Standard, Comfort and VIP rooms for short and long stays.",
+      "short": "Standard, Comfort, VIP and Home rooms for short and long stays.",
       "price": "from 10,000 ֏ per day",
-      "alt": "A retriever resting on a dog bed"
+      "alt": "A chow chow resting in a Top Dog room"
     },
     "daycare": {
       "name": "Daycare",
       "short": "Walks, play and time with other dogs while you’re busy.",
-      "price": "from 8,000 ֏ per day",
-      "alt": "Two dogs playing together"
+      "price": "from 12,000 ֏ per day",
+      "alt": "Dogs on the Top Dog play area"
     },
     "grooming": {
       "name": "Grooming",
       "short": "Bathing and hygiene care tailored to breed and coat.",
-      "price": "Price agreed with the groomer",
+      "price": "from 20,000 ֏",
       "alt": "A groomer brushing a poodle"
     },
     "education": {
@@ -140,7 +140,7 @@
   "home": {
     "meta": {
       "title": "Top Dog — canine centre near Yerevan: training, dog hotel, daycare",
-      "description": "Dog training, a dog hotel with Standard, Comfort and VIP rooms, daycare and grooming on our own grounds in Merdzavan, near Yerevan. Armenian Cynological Federation.",
+      "description": "Dog training, a dog hotel with Standard, Comfort, VIP and Home rooms, daycare and grooming on our own grounds in Merdzavan, near Yerevan. Armenian Cynological Federation.",
       "ogAlt": "A dog by a mountain lake in Armenia"
     },
     "hero": {
@@ -353,14 +353,14 @@
     "hotel": {
       "meta": {
         "title": "Dog hotel near Yerevan — Standard, Comfort, VIP | Top Dog",
-        "description": "Dog boarding in Standard, Comfort and VIP rooms: walks, feeding on your schedule, video monitoring, photos and videos. From 10,000 ֏ per day.",
-        "ogAlt": "A retriever resting on a dog bed"
+        "description": "Dog boarding in Standard, Comfort, VIP and Home rooms: walks, feeding on your schedule, video monitoring, photos and videos. From 10,000 ֏ per day.",
+        "ogAlt": "A chow chow resting in a Top Dog room"
       },
       "hero": {
         "eyebrow": "Dog hotel",
         "title": "You have plans. <em>Your dog has Top Dog.</em>",
-        "lead": "Short or long stays in Standard, Comfort and VIP rooms. We feed your dog’s own food on its usual schedule, take it for walks, control the climate in every room and send you photos and videos.",
-        "alt": "A retriever resting on a dog bed",
+        "lead": "Short or long stays in Standard, Comfort, VIP and Home rooms. We feed your dog’s own food on its usual schedule, take it for walks, control the climate in every room and send you photos and videos.",
+        "alt": "A chow chow resting in a Top Dog room",
         "cta": "Book a stay",
         "chip": "from 10,000 ֏ per day"
       },
@@ -410,7 +410,7 @@
       },
       "rooms": {
         "eyebrow": "Rooms",
-        "title": "Three categories. <em>One standard of care.</em>",
+        "title": "Four categories. <em>One standard of care.</em>",
         "items": [
           {
             "id": "standard",
@@ -452,6 +452,18 @@
               "Stays of 10 days or more: a bath and coat brushing before departure, on us"
             ],
             "cta": "Book a stay VIP"
+          },
+          {
+            "id": "home",
+            "name": "Home",
+            "price": "40,000 ֏ / day",
+            "alt": "The Home room at Top Dog",
+            "features": [
+              "A personal dog sitter stays with your dog day and night",
+              "Your dog sleeps in the sitter's room (~16 m²); they walk together",
+              "The sitter feeds your dog and sends photos and videos"
+            ],
+            "cta": "Book Home"
           }
         ]
       },
@@ -470,22 +482,26 @@
         "transfer": {
           "title": "Transfer",
           "text": "Within Yerevan: 5,000 ֏ one way, 10,000 ֏ round trip. For stays of 60,000 ֏ or more, the round trip within Yerevan is free. Outside Yerevan — by arrangement."
+        },
+        "cats": {
+          "title": "Cat boarding",
+          "text": "8,000 ֏ per 24 hours. One cat per room, separate from the dogs. Litter and food — yours, or ours for an extra fee."
         }
       }
     },
     "daycare": {
       "meta": {
         "title": "Dog daycare near Yerevan — Top Dog",
-        "description": "Daytime dog care: walks, play and socialising. Single visits and passes from 8,000 ֏ per day.",
-        "ogAlt": "Two dogs playing together"
+        "description": "Daytime dog care: group play, walks, socialising and a photo report. Single visit 12,000 ֏, with transfer 15,000 ֏. Monthly passes with transfer.",
+        "ogAlt": "Dogs on the Top Dog play area"
       },
       "hero": {
         "eyebrow": "Daycare",
         "title": "Daytime care <em>while you’re busy.</em>",
         "lead": "Your dog spends the day at Top Dog: walks, play, exercise and time with compatible dogs. No overnight stay — by evening it’s back home.",
-        "alt": "Two dogs playing together",
+        "alt": "Dogs on the Top Dog play area",
         "cta": "Sign up",
-        "chip": "Single visit — 12,000 ֏"
+        "chip": "Single visit — 12,000 ֏ · with transfer 15,000 ֏"
       },
       "faq": {
         "eyebrow": "Questions",
@@ -493,7 +509,7 @@
         "items": [
           {
             "q": "When can I drop off and pick up?",
-            "a": "We agree drop-off times and the daily routine when you sign up."
+            "a": "From 6:00 to 19:00; after 19:00 — 1,500 ֏ per hour. Pick-up time and address are agreed individually."
           },
           {
             "q": "Is daycare right for my dog?",
@@ -504,31 +520,31 @@
       "plans": {
         "eyebrow": "Passes",
         "title": "The more often, <em>the better the price.</em>",
-        "lead": "An individual format is possible. Transfer by arrangement.",
+        "lead": "Monthly pass, transfer within Yerevan included. Savings compared with single visits with transfer.",
         "items": [
           {
             "days": "2 days a week",
-            "total": "80,000 ֏",
+            "total": "110,000 ֏",
             "visits": "8 visits",
-            "per": "10,000 ֏ per visit"
+            "per": "save 10,000 ֏"
           },
           {
             "days": "3 days a week",
-            "total": "108,000 ֏",
+            "total": "150,000 ֏",
             "visits": "12 visits",
-            "per": "9,000 ֏ per visit"
+            "per": "save 30,000 ֏"
           },
           {
             "days": "4 days a week",
-            "total": "136,000 ֏",
+            "total": "195,000 ֏",
             "visits": "16 visits",
-            "per": "8,500 ֏ per visit"
+            "per": "save 45,000 ֏"
           },
           {
             "days": "5 days a week",
-            "total": "160,000 ֏",
+            "total": "240,000 ֏",
             "visits": "20 visits",
-            "per": "8,000 ֏ per visit"
+            "per": "save 60,000 ֏"
           }
         ]
       },
@@ -536,10 +552,10 @@
         "eyebrow": "Daycare",
         "title": "A day at Top Dog",
         "items": [
-          "Walks and exercise",
-          "Play and socialising with compatible dogs",
-          "Attention to your dog’s habits and needs",
-          "An introduction and schedule agreed in advance"
+          "Group play",
+          "Walks",
+          "Socialising, matched for compatibility",
+          "Photo report"
         ]
       }
     },
@@ -555,7 +571,7 @@
         "lead": "Care tailored to your dog’s breed, coat and character. Send us a photo of the coat and tell us what’s needed — the groomer will agree the scope, price and time.",
         "alt": "A groomer brushing a poodle",
         "cta": "Book grooming",
-        "chip": "Price agreed with the groomer"
+        "chip": "from 20,000 ֏ · exact price from a photo of your dog"
       },
       "steps": {
         "eyebrow": "Grooming",

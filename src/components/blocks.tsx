@@ -23,7 +23,8 @@ export function PriceList({ list }: { list: PriceListContent }) {
   );
 }
 
-const ROOM_IMAGE = { standard: 'room-standard', comfort: 'room-comfort', vip: 'room-vip' } as const;
+/** У Home пока нет фото — вместо него тёмная плашка с названием */
+const ROOM_IMAGE: Record<string, string | null> = { standard: 'room-standard', comfort: 'room-comfort', vip: 'room-vip', home: null };
 
 /** Три категории номеров с фото, ценой и кнопкой брони */
 export function Rooms({ rooms }: { rooms: HotelContent['rooms'] }) {
@@ -35,7 +36,13 @@ export function Rooms({ rooms }: { rooms: HotelContent['rooms'] }) {
           {rooms.items.map((r) => (
             <article className="room reveal" id={r.id} key={r.id}>
               <div className="room-photo">
-                <Photo name={ROOM_IMAGE[r.id]} alt={r.alt} sizes="(max-width:760px) 100vw, 50vw" />
+                {ROOM_IMAGE[r.id] ? (
+                  <Photo name={ROOM_IMAGE[r.id] as string} alt={r.alt} sizes="(max-width:760px) 100vw, 50vw" />
+                ) : (
+                  <div className="room-ph" role="img" aria-label={r.alt}>
+                    <span>{r.name}</span>
+                  </div>
+                )}
               </div>
               <div>
                 <div className="room-head">
@@ -82,6 +89,12 @@ export function AllRooms({ all }: { all: HotelContent['all'] }) {
             <h3>{all.transfer.title}</h3>
             <p>{all.transfer.text}</p>
           </div>
+          {all.cats ? (
+            <div className="panel panel-gap">
+              <h3>{all.cats.title}</h3>
+              <p>{all.cats.text}</p>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

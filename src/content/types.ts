@@ -12,7 +12,7 @@ export type ExtraId = (typeof EXTRA_IDS)[number];
 export type ServiceId = DirectionId | ExtraId;
 export const SERVICE_IDS: ServiceId[] = [...DIRECTION_IDS, ...EXTRA_IDS];
 
-export const ROOM_IDS = ['standard', 'comfort', 'vip'] as const;
+export const ROOM_IDS = ['standard', 'comfort', 'vip', 'home'] as const;
 export type RoomId = (typeof ROOM_IDS)[number];
 
 export interface Meta {
@@ -157,7 +157,7 @@ export interface HotelContent extends DirectionBase {
   rooms: SectionHead & {
     items: { id: RoomId; name: string; price: string; alt: string; features: string[]; cta: string }[];
   };
-  all: SectionHead & { items: string[]; transfer: { title: string; text: string } };
+  all: SectionHead & { items: string[]; transfer: { title: string; text: string }; cats?: { title: string; text: string } };
 }
 export interface DaycareContent extends DirectionBase {
   plans: SectionHead & { items: { days: string; total: string; visits: string; per: string }[] };
