@@ -52,13 +52,6 @@ export function Hero({ hero, image, topic, page }: { hero: HeroContent; image: s
             </span>
           ) : null}
         </div>
-        {hero.facts ? (
-          <ul className="hero-facts">
-            {hero.facts.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        ) : null}
       </div>
     </section>
   );
@@ -127,7 +120,7 @@ export function Directions({
   return (
     <section className="section" id="directions">
       <div className="wrap">
-        <Head head={head} />
+        <Head head={head} leadRight={false} />
         <div className="dir-grid">
           {DIRECTION_IDS.map((id, i) => (
             <DirCard key={id} locale={locale} id={id} s={services[id]} more={c.more} num={i + 1} sizes="(max-width:760px) 100vw, 50vw" />
