@@ -32,8 +32,8 @@ export const siteConfig = {
 
   whatsappNumber,
 
-  /** Почту не показываем, пока не проверено, что письма доходят. Включить: email: 'info@top-dog.am' */
-  email: null as string | null,
+  /** Почта: пересылка Forward Email → Gmail Артёма, проверена 12.12.2026 */
+  email: 'info@top-dog.am' as string | null,
 
   address: {
     street: 'Aygegortsneri 65',
