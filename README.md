@@ -65,23 +65,15 @@ messages/              тексты на трёх языках
 Задать `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` (локально в `.env.local`, в GitHub — Settings → Secrets and variables → Actions → **Variables**).
 Без ID аналитика не подключается. События: `generate_lead` (отправка формы в WhatsApp / запрос звонка), `click_to_call`, `open_service`, `select_room`, `change_language`.
 
-## GitHub Actions → AWS Lightsail (`.github/workflows/deploy.yml`)
+## GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`)
 
-На каждый push/PR в `main`: `npm ci` → проверки → сборка → артефакт `site` (готовая папка `out/`).
-На push в `main` — выкладка на сервер Lightsail через `rsync` по SSH и проверка, что `/ru/` отвечает 200.
+На каждый push/PR в `main`: `npm ci` → проверки → сборка `out/`.
+На push в `main` — выкладка на GitHub Pages. Домен задан файлом `public/CNAME` (`top-dog.am`), HTTPS выдаёт GitHub.
 
-**Сервер (один раз):** в браузерном SSH Lightsail выполнить `scripts/lightsail-setup.sh` (`sudo bash lightsail-setup.sh`).
-Скрипт ставит nginx, создаёт `/var/www/top-dog`, пользователя `deploy` и SSH-ключ для GitHub, в конце печатает, что вписать в GitHub.
+**Один раз:** Settings → Pages → Source: **GitHub Actions**; Custom domain `top-dog.am`, Enforce HTTPS.
+**DNS (internet.am):** A-записи `top-dog.am` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; `www` → CNAME `top-dog-hotel.github.io`.
 
-**GitHub → Settings → Secrets and variables → Actions:**
-
-- Secrets: `LIGHTSAIL_HOST` (статический IP), `LIGHTSAIL_SSH_KEY` (приватный ключ из скрипта)
-- Variables (необязательно): `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_SITE_URL`, `LIGHTSAIL_USER` (`deploy`), `LIGHTSAIL_WEB_ROOT` (`/var/www/top-dog`)
-
-Без секретов шаг выкладки пропускается. Перезапуск вручную: Actions → Build & Deploy → Run workflow.
-
-**HTTPS** — после того как DNS top-dog.am смотрит на IP сервера: открыть порт 443 в Lightsail (Networking → IPv4 Firewall) и на сервере
-`sudo apt-get install -y certbot python3-certbot-nginx && sudo certbot --nginx -d top-dog.am -d www.top-dog.am`.
+Variables (необязательно): `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_SITE_URL`. Перезапуск вручную: Actions → Build & Deploy → Run workflow.
 
 ## Ручная заливка
 
