@@ -5,9 +5,9 @@ import { DIRECTION_IDS } from '@/content/types';
 
 export const dynamic = 'force-static';
 
-/** Главная и 4 направления на трёх языках — 15 адресов, у каждого ссылки на другие языки */
+/** Главная, 4 направления и галерея на трёх языках — 18 адресов, у каждого ссылки на другие языки */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ['', ...DIRECTION_IDS];
+  const paths = ['', ...DIRECTION_IDS, 'gallery'];
   return paths.flatMap((path) => {
     const languages = Object.fromEntries(routing.locales.map((l) => [l, pageUrl(l, path)]));
     return routing.locales.map((locale) => ({

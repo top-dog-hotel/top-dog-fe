@@ -8,7 +8,7 @@ import { Rich } from './ui';
 const LANG_SHORT: Record<Locale, string> = { hy: 'ՀԱՅ', ru: 'РУС', en: 'ENG' };
 
 /** Путь страницы без языка: '' — главная, 'hotel' — гостиница */
-export type PagePath = '' | (typeof DIRECTION_IDS)[number];
+export type PagePath = '' | (typeof DIRECTION_IDS)[number] | 'gallery';
 
 interface ChromeProps {
   locale: Locale;
@@ -49,6 +49,9 @@ export function Header(props: ChromeProps & { service: ServiceId | 'general' }) 
                 {c.nav[id]}
               </a>
             ))}
+            <a href={href(locale, 'gallery')} aria-current={props.path === 'gallery' ? 'page' : undefined}>
+              {c.nav.gallery}
+            </a>
             <a href="#contact">{c.nav.contact}</a>
           </nav>
           <Langs {...props} />
@@ -69,6 +72,7 @@ export function Header(props: ChromeProps & { service: ServiceId | 'general' }) 
               {c.nav[id]}
             </a>
           ))}
+          <a href={href(locale, 'gallery')}>{c.nav.gallery}</a>
           <a href="#contact">{c.nav.contact}</a>
         </nav>
         <div className="mm-foot">
@@ -165,6 +169,11 @@ export function ContactSection({ c, service }: { c: CommonText; service: Service
           ) : null}
           <div>
             <p className="cc-label">{c.socialLabel}</p>
+            <p className="cc-text">
+              <a href={siteConfig.social.find((x) => x.id === 'instagram')!.href} target="_blank" rel="noopener">
+                Instagram @top_dog.am
+              </a>
+            </p>
             <div className="socials">
               {siteConfig.social.map((s) => (
                 <a key={s.id} href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
@@ -223,6 +232,11 @@ export function Footer({ locale, c, services }: { locale: Locale; c: CommonText;
                   <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
                 </li>
               ) : null}
+              <li>
+                <a href={siteConfig.social.find((x) => x.id === 'instagram')!.href} target="_blank" rel="noopener">
+                  Instagram @top_dog.am
+                </a>
+              </li>
               <li>
                 <a href={siteConfig.mapUrl} target="_blank" rel="noopener">
                   {c.address.short}

@@ -11,6 +11,7 @@
       "hotel": "Dog hotel",
       "daycare": "Daycare",
       "grooming": "Grooming",
+      "gallery": "Gallery",
       "contact": "Contacts",
       "home": "Home"
     },
@@ -70,13 +71,13 @@
     "daycare": {
       "name": "Daycare",
       "short": "Walks, play and time with other dogs while you’re busy.",
-      "price": "from 12,000 ֏ per day",
+      "price": "from 12,000 ֏ per day",
       "alt": "Dogs on the Top Dog play area"
     },
     "grooming": {
       "name": "Grooming",
       "short": "Bathing and hygiene care tailored to breed and coat.",
-      "price": "from 20,000 ֏",
+      "price": "from 20,000 ֏",
       "alt": "A groomer brushing a poodle"
     },
     "education": {
@@ -139,7 +140,7 @@
   },
   "home": {
     "meta": {
-      "title": "Top Dog — canine centre near Yerevan: training, dog hotel, daycare",
+      "title": "Top Dog — dog training, hotel and daycare near Yerevan",
       "description": "Dog training, a dog hotel with Standard, Comfort, VIP and Home rooms, daycare and grooming on our own grounds in Merdzavan, near Yerevan. Armenian Cynological Federation.",
       "ogAlt": "A dog by a mountain lake in Armenia"
     },
@@ -206,6 +207,11 @@
           "name": "VIP",
           "text": "Sofa and TV, a personal dog handler, play-area access",
           "price": "20,000 ֏ / day"
+        },
+        {
+          "name": "Home",
+          "text": "A personal dog sitter day and night",
+          "price": "40,000 ֏ / day"
         }
       ],
       "cta": "Explore the hotel"
@@ -227,6 +233,11 @@
           "text": "We agree on the details, sign an agreement and decide on the next step: a session, visit or stay."
         }
       ]
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "title": "What owners <em>say.</em>",
+      "google": "All reviews on Google"
     },
     "faq": {
       "eyebrow": "Questions",
@@ -352,7 +363,7 @@
     },
     "hotel": {
       "meta": {
-        "title": "Dog hotel near Yerevan — Standard, Comfort, VIP | Top Dog",
+        "title": "Dog hotel near Yerevan from 10,000 ֏ | Top Dog",
         "description": "Dog boarding in Standard, Comfort, VIP and Home rooms: walks, feeding on your schedule, video monitoring, photos and videos. From 10,000 ֏ per day.",
         "ogAlt": "A chow chow resting in a Top Dog room"
       },
@@ -456,7 +467,7 @@
           {
             "id": "home",
             "name": "Home",
-            "price": "40,000 ֏ / day",
+            "price": "40,000 ֏ / day",
             "alt": "The Home room at Top Dog",
             "features": [
               "A personal dog sitter stays with your dog day and night",
@@ -485,14 +496,14 @@
         },
         "cats": {
           "title": "Cat boarding",
-          "text": "8,000 ֏ per 24 hours. One cat per room, separate from the dogs. Litter and food — yours, or ours for an extra fee."
+          "text": "8,000 ֏ per 24 hours. One cat per room, separate from the dogs. Litter and food — yours, or ours for an extra fee."
         }
       }
     },
     "daycare": {
       "meta": {
         "title": "Dog daycare near Yerevan — Top Dog",
-        "description": "Daytime dog care: group play, walks, socialising and a photo report. Single visit 12,000 ֏, with transfer 15,000 ֏. Monthly passes with transfer.",
+        "description": "Daytime dog care: group play, walks, socialising and a photo report. Single visit 12,000 ֏, with transfer 15,000 ֏. Monthly passes with transfer.",
         "ogAlt": "Dogs on the Top Dog play area"
       },
       "hero": {
@@ -501,7 +512,7 @@
         "lead": "Your dog spends the day at Top Dog: walks, play, exercise and time with compatible dogs. No overnight stay — by evening it’s back home.",
         "alt": "Dogs on the Top Dog play area",
         "cta": "Sign up",
-        "chip": "Single visit — 12,000 ֏ · with transfer 15,000 ֏"
+        "chip": "Single visit — 12,000 ֏ · with transfer 15,000 ֏"
       },
       "faq": {
         "eyebrow": "Questions",
@@ -509,7 +520,7 @@
         "items": [
           {
             "q": "When can I drop off and pick up?",
-            "a": "From 6:00 to 19:00; after 19:00 — 1,500 ֏ per hour. Pick-up time and address are agreed individually."
+            "a": "From 6:00 to 19:00; after 19:00 — 1,500 ֏ per hour. Pick-up time and address are agreed individually."
           },
           {
             "q": "Is daycare right for my dog?",
@@ -524,27 +535,27 @@
         "items": [
           {
             "days": "2 days a week",
-            "total": "110,000 ֏",
+            "total": "110,000 ֏",
             "visits": "8 visits",
-            "per": "save 10,000 ֏"
+            "per": "save 10,000 ֏"
           },
           {
             "days": "3 days a week",
-            "total": "150,000 ֏",
+            "total": "150,000 ֏",
             "visits": "12 visits",
-            "per": "save 30,000 ֏"
+            "per": "save 30,000 ֏"
           },
           {
             "days": "4 days a week",
-            "total": "195,000 ֏",
+            "total": "195,000 ֏",
             "visits": "16 visits",
-            "per": "save 45,000 ֏"
+            "per": "save 45,000 ֏"
           },
           {
             "days": "5 days a week",
-            "total": "240,000 ֏",
+            "total": "240,000 ֏",
             "visits": "20 visits",
-            "per": "save 60,000 ֏"
+            "per": "save 60,000 ֏"
           }
         ]
       },
@@ -562,7 +573,7 @@
     "grooming": {
       "meta": {
         "title": "Dog grooming near Yerevan — Top Dog",
-        "description": "Bathing and hygiene care tailored to breed and coat. Book via WhatsApp.",
+        "description": "Bathing and hygiene care tailored to breed and coat, from 20,000 ֏. Exact price from a photo of your dog. Book via WhatsApp.",
         "ogAlt": "A groomer brushing a poodle"
       },
       "hero": {
@@ -571,7 +582,7 @@
         "lead": "Care tailored to your dog’s breed, coat and character. Send us a photo of the coat and tell us what’s needed — the groomer will agree the scope, price and time.",
         "alt": "A groomer brushing a poodle",
         "cta": "Book grooming",
-        "chip": "from 20,000 ֏ · exact price from a photo of your dog"
+        "chip": "from 20,000 ֏ · exact price from a photo of your dog"
       },
       "steps": {
         "eyebrow": "Grooming",
@@ -615,5 +626,32 @@
         "note": "VIP stays of 10 days or more include a bath and coat brushing before departure, on us."
       }
     }
+  },
+  "gallery": {
+    "meta": {
+      "title": "Top Dog gallery — hotel rooms and the daycare playground",
+      "description": "Real photos of Top Dog in Merdzavan: Standard, Comfort and VIP rooms, the daycare playground and our guests.",
+      "ogAlt": "Photos of the Top Dog dog centre"
+    },
+    "eyebrow": "Gallery",
+    "title": "What it’s <em>really like.</em>",
+    "lead": "Only real photos of our grounds and our guests, nothing staged. The gallery keeps growing.",
+    "tabs": {
+      "all": "All",
+      "hotel": "Hotel",
+      "daycare": "Daycare"
+    },
+    "alts": {
+      "std-1": "Standard room: a chow chow on its bed behind the glass door",
+      "std-2": "A chow chow resting in a Standard room",
+      "comfort-1": "Comfort room with a glass door",
+      "comfort-2": "A pointer on its bed in a Comfort room",
+      "vip-1": "VIP room: a Spitz by the door, TV and sofa",
+      "vip-2": "A Spitz on the sofa in a VIP room",
+      "dc-6620": "A birthday party on the daycare playground",
+      "dc-6618": "Dogs playing on the agility playground",
+      "dc-6619": "A shepherd on the daycare playground"
+    },
+    "cta": "Want to see it in person? Come to Merdzavan and we’ll show you around."
   }
 }

@@ -6,6 +6,7 @@ import { getContent } from '@/content';
 import { buildPageMetadata } from '@/lib/seo';
 import { PageShell } from '@/components/PageShell';
 import { Hero, Why, Directions, HotelBand, Steps, Faq } from '@/components/sections';
+import { Reviews } from '@/components/Reviews';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -29,6 +30,7 @@ export default async function HomePage({ params }: Props) {
       <Directions locale={locale} head={h.directions} c={m.common} services={m.services} />
       <HotelBand locale={locale} hotel={h.hotel} />
       <Steps steps={h.steps} />
+      <Reviews head={h.reviews} />
       <Faq faq={h.faq} />
     </PageShell>
   );

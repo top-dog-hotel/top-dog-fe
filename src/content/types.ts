@@ -98,7 +98,7 @@ export interface CommonText {
   langLabel: string;
   menu: string;
   menuLabel: string;
-  nav: Record<DirectionId | 'contact' | 'home', string>;
+  nav: Record<DirectionId | 'gallery' | 'contact' | 'home', string>;
   contactBtn: string;
   whatsapp: string;
   call: string;
@@ -132,6 +132,7 @@ export interface HomeContent {
     cta: string;
   };
   steps: StepsContent;
+  reviews: SectionHead & { title: string; google: string };
   faq: FaqContent;
 }
 
@@ -169,10 +170,25 @@ export interface SiteMessages {
   services: Record<ServiceId, ServiceText>;
   form: FormText;
   home: HomeContent;
+  gallery: GalleryContent;
   pages: {
     training: TrainingContent;
     hotel: HotelContent;
     daycare: DaycareContent;
     grooming: GroomingContent;
   };
+}
+
+export const GALLERY_CATS = ['hotel', 'daycare'] as const;
+export type GalleryCat = (typeof GALLERY_CATS)[number];
+
+export interface GalleryContent {
+  meta: Meta;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  tabs: Record<'all' | GalleryCat, string>;
+  /** Подписи к фото по их имени файла в public/gallery */
+  alts: Record<string, string>;
+  cta: string;
 }
