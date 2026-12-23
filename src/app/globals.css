@@ -383,3 +383,135 @@ body{font-size:15.5px}
 .review-stars{color:var(--brass-2);letter-spacing:.2em}
 .review blockquote{margin:0;font-size:16px;line-height:1.7}
 .review figcaption{font-size:13px;letter-spacing:.08em;color:var(--muted-d)}
+
+/* ==========================================================================
+   Top Dog · доводка дизайна 23.12 (Пятница)
+   Добавляется В КОНЕЦ src/app/globals.css. Ничего из старого не удаляет.
+   1) Главный экран: собака целиком, фото мягко растворяется в тёмном фоне
+      и плавно перетекает в светлый блок ниже.
+   2) Мягкие переходы между тёмными и светлыми блоками по всему сайту.
+   3) Новые блоки: лента фото и полоска отзывов (Google / Яндекс).
+   ========================================================================== */
+
+:root{
+  --seam:clamp(56px,7vw,120px);           /* высота мягкого перехода между блоками */
+  --hero-fade:clamp(140px,20vh,220px);    /* высота растворения главного экрана */
+}
+
+/* ---------- 1. Главный экран ---------- */
+.hero:not(.page-hero){min-height:max(88svh,640px);background:var(--ink);isolation:isolate}
+/* фото больше не тянем на 60% ширины (из-за этого вертикальное фото резалось
+   по лапы на 1440 и по грудь на 1920). Блок фото теперь почти по пропорциям
+   кадра, поэтому собака видна целиком. */
+.hero:not(.page-hero) .hero-media{inset:0 0 0 auto;width:min(64%,calc(max(88svh,640px) * .92))}
+.hero:not(.page-hero) .hero-media img{object-position:50% 84%}
+.hero:not(.page-hero) .hero-media::after{
+  background:
+    linear-gradient(180deg,rgba(13,12,11,.78) 0%,rgba(13,12,11,.35) 12%,rgba(13,12,11,0) 26%),
+    linear-gradient(90deg,var(--ink) 0%,rgba(13,12,11,.92) 7%,rgba(13,12,11,.7) 17%,rgba(13,12,11,.42) 29%,rgba(13,12,11,.18) 42%,rgba(13,12,11,0) 58%),
+    linear-gradient(270deg,rgba(13,12,11,.35) 0%,rgba(13,12,11,0) 14%);
+}
+/* растворение всего первого экрана в цвет следующего блока (сливочный) */
+.hero:not(.page-hero)::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:var(--hero-fade);z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(246,242,235,0) 0%,
+    rgba(246,242,235,.04) 18%,
+    rgba(246,242,235,.14) 34%,
+    rgba(246,242,235,.32) 50%,
+    rgba(246,242,235,.56) 66%,
+    rgba(246,242,235,.8) 82%,
+    var(--paper) 100%);
+}
+.hero:not(.page-hero) .hero-content{z-index:2;padding-bottom:calc(var(--hero-fade) * .78)}
+
+/* ---------- 2. Мягкие переходы между блоками ---------- */
+/* Было 8 резких срезов «чёрный / белый». Стало 3 плавных:
+   светлые блоки идут подряд (Почему → Направления → Гостиница),
+   тёмные подряд (Галерея → Как работаем), затем светлые (Отзывы → Вопросы),
+   и тёмные Контакты с подвалом. Каждый стык растворяется длинным мягким градиентом. */
+:root{--seam:clamp(90px,10vw,170px)}
+.seam-top,.seam-bottom{z-index:2}
+.section.light,.reviews-band,#directions{position:relative}
+.section > .wrap,.reviews-band > .wrap{position:relative;z-index:1}
+.seam-top::before,.seam-bottom::after{content:"";position:absolute;left:0;right:0;height:var(--seam);pointer-events:none;z-index:0}
+/* тёмный блок сверху мягко переходит в светлый */
+.seam-top::before{bottom:100%;background:linear-gradient(180deg,
+  rgba(246,242,235,0) 0%,rgba(246,242,235,.02) 12%,rgba(246,242,235,.07) 24%,rgba(246,242,235,.16) 36%,
+  rgba(246,242,235,.3) 48%,rgba(246,242,235,.48) 60%,rgba(246,242,235,.67) 72%,rgba(246,242,235,.84) 84%,
+  rgba(246,242,235,.95) 93%,var(--paper) 100%)}
+/* светлый блок снизу мягко уходит в тёмный */
+.seam-bottom::after{top:100%;background:linear-gradient(0deg,
+  rgba(246,242,235,0) 0%,rgba(246,242,235,.02) 12%,rgba(246,242,235,.07) 24%,rgba(246,242,235,.16) 36%,
+  rgba(246,242,235,.3) 48%,rgba(246,242,235,.48) 60%,rgba(246,242,235,.67) 72%,rgba(246,242,235,.84) 84%,
+  rgba(246,242,235,.95) 93%,var(--paper) 100%)}
+/* тёмный блок, у которого сверху/снизу стык, получает запас воздуха под градиент */
+.seam-bottom + .section,.seam-bottom + .contact,.after-seam{padding-top:calc(clamp(72px,8vw,120px) + var(--seam) * .75)!important}
+.before-seam{padding-bottom:calc(clamp(72px,8vw,120px) + var(--seam) * .75)!important}
+
+/* «Направления» на светлом фоне: тёмные карточки смотрятся как витрина */
+#directions{background:var(--paper);color:var(--ink);padding-top:0}
+#directions .eyebrow{color:var(--brass-ink)}
+#directions h2 em{color:var(--brass-ink)}
+#directions .dir-card{color:var(--text-d);box-shadow:0 30px 60px -40px rgba(13,12,11,.55)}
+#directions .minor-title{color:var(--muted-l)}
+#directions .minor-grid{border-top-color:var(--line-l)}
+#directions .minor{border-right-color:var(--line-l)}
+#directions .minor+.minor{border-top-color:var(--line-l)}
+#directions .minor h3{color:var(--ink)}
+#directions .minor p{color:var(--muted-l)}
+#directions .minor .link{color:var(--brass-ink)}
+/* Гостиница — чуть теплее, отделяется тоном, а не линией */
+.hotel-sec{background:linear-gradient(180deg,var(--paper) 0%,var(--ivory) 22%,var(--ivory) 78%,var(--paper) 100%)}
+
+.seam-bottom + .contact{border-top:0}
+.footer{border-top:0;background:linear-gradient(180deg,var(--ink-2) 0%,var(--ink) 140px)}
+.dir-card,.hotel-photo img{border-radius:2px}
+
+/* ---------- 3a. Лента фото ---------- */
+.strip-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.4vw,44px)}
+.strip-head h2{margin-top:22px}
+.strip-head .link{color:var(--brass-2)}
+.strip{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;grid-template-rows:repeat(2,clamp(170px,17vw,270px));gap:clamp(10px,1.2vw,16px)}
+.strip figure{margin:0;position:relative;overflow:hidden;background:var(--ink-2)}
+.strip figure:nth-child(1){grid-row:span 2}
+.strip figure:nth-child(4){grid-row:span 2}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.strip figure:hover img{transform:scale(1.04)}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--text-d);background:linear-gradient(0deg,rgba(13,12,11,.7),rgba(13,12,11,0))}
+
+/* ---------- 3b. Полоска отзывов ---------- */
+.reviews-band{background:var(--paper);color:var(--ink);padding:clamp(56px,6vw,88px) 0}
+.reviews-band > .wrap{position:relative;z-index:1}
+.rb{display:grid;grid-template-columns:1fr auto auto;gap:clamp(20px,3vw,48px);align-items:center}
+.rb h2{font-size:clamp(30px,3.2vw,46px);margin-top:16px}
+.rb-card{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:22px 26px;border:1px solid var(--line-l);background:rgba(255,255,255,.35);min-width:270px;transition:border-color .3s,background .3s}
+.rb-card:hover{border-color:var(--brass-ink);background:rgba(255,255,255,.7)}
+.rb-score{font-family:var(--serif);font-size:46px;line-height:1;grid-row:span 2}
+.rb-src{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted-l)}
+.rb-stars{color:var(--brass);letter-spacing:.14em;font-size:14px}
+.rb-stars small{color:var(--muted-l);letter-spacing:0;font-size:13px;margin-left:6px}
+.rb-go{grid-column:1/-1;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink)}
+.rb-go::after{content:" →"}
+
+/* ---------- Телефон и планшет ---------- */
+@media (max-width:1024px){
+  .rb{grid-template-columns:1fr 1fr}
+  .rb > div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .hero:not(.page-hero){min-height:0}
+  .hero-media{width:auto;inset:auto;height:68svh;min-height:440px}
+  /* на телефоне лапы и камень видны над заголовком */
+  .hero-media img{object-position:50% 74%}
+  .hero-media::after{background:
+    linear-gradient(0deg,var(--ink) 0%,rgba(13,12,11,.6) 14%,rgba(13,12,11,0) 34%),
+    linear-gradient(180deg,rgba(13,12,11,.8) 0%,rgba(13,12,11,.35) 14%,rgba(13,12,11,0) 28%)}
+  .hero:not(.page-hero) .hero-content{margin-top:-40px;padding-bottom:calc(var(--hero-fade) * .7)}
+  :root{--hero-fade:150px;--seam:64px}
+  .strip{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,200px)}
+  .strip figure:nth-child(1),.strip figure:nth-child(4){grid-row:auto}
+  .strip figure:nth-child(n+7){display:none}
+  .rb{grid-template-columns:1fr}
+  .rb-card{min-width:0}
+}

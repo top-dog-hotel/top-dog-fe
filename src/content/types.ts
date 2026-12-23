@@ -132,7 +132,8 @@ export interface HomeContent {
     cta: string;
   };
   steps: StepsContent;
-  reviews: SectionHead & { title: string; google: string };
+  reviews: SectionHead & { title: string; google: string; yandex: string; googleMaps: string; yandexMaps: string };
+  galleryMore: string;
   faq: FaqContent;
 }
 

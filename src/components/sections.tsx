@@ -148,7 +148,7 @@ export function Directions({
 
 export function HotelBand({ locale, hotel }: { locale: Locale; hotel: HomeContent['hotel'] }) {
   return (
-    <section className="section light">
+    <section className="section light seam-bottom hotel-sec">
       <div className="wrap hotel-band">
         <figure className="hotel-photo reveal">
           <Photo name="room-vip" alt={hotel.alt} sizes="(max-width:1024px) 100vw, 55vw" />
@@ -211,9 +211,9 @@ export function Steps({ steps, className = '' }: { steps: StepsContent; classNam
   );
 }
 
-export function Faq({ faq }: { faq: FaqContent }) {
+export function Faq({ faq, className = '' }: { faq: FaqContent; className?: string }) {
   return (
-    <section className="section light">
+    <section className={`section light ${className}`.trim()}>
       <div className="wrap faq-grid">
         <div className="reveal">
           <span className="eyebrow">{faq.eyebrow}</span>

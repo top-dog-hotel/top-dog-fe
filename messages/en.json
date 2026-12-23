@@ -145,7 +145,7 @@
       "ogAlt": "A dog by a mountain lake in Armenia"
     },
     "hero": {
-      "eyebrow": "Canine centre · Merdzavan, near Yerevan",
+      "eyebrow": "Canine centre · Yerevan",
       "title": "Everything your dog needs. <em>In one place.</em>",
       "lead": "Training, boarding, daycare and grooming — on our own grounds, with one team that knows your dog.",
       "alt": "A dog by a mountain lake in Armenia",
@@ -173,7 +173,7 @@
         },
         {
           "title": "Our own grounds",
-          "text": "A 1,000 m² walking area within a 2,300 m² complex."
+          "text": "A 1,000 m² play area within a 2,300 m² complex."
         },
         {
           "title": "Your dog, your rules",
@@ -237,8 +237,12 @@
     "reviews": {
       "eyebrow": "Reviews",
       "title": "What owners <em>say.</em>",
-      "google": "All reviews on Google"
+      "google": "All reviews on Google",
+      "yandex": "All reviews on Yandex",
+      "googleMaps": "Google Maps",
+      "yandexMaps": "Yandex Maps"
     },
+    "galleryMore": "Full gallery",
     "faq": {
       "eyebrow": "Questions",
       "title": "A few <em>answers.</em>",

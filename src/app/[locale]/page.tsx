@@ -7,6 +7,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import { PageShell } from '@/components/PageShell';
 import { Hero, Why, Directions, HotelBand, Steps, Faq } from '@/components/sections';
 import { Reviews } from '@/components/Reviews';
+import { GalleryStrip, ReviewsBand } from '@/components/HomeStrips';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -29,9 +30,11 @@ export default async function HomePage({ params }: Props) {
       <Why why={h.why} />
       <Directions locale={locale} head={h.directions} c={m.common} services={m.services} />
       <HotelBand locale={locale} hotel={h.hotel} />
-      <Steps steps={h.steps} />
+      <GalleryStrip locale={locale} g={m.gallery} more={h.galleryMore} />
+      <Steps steps={h.steps} className="before-seam" />
+      <ReviewsBand head={h.reviews} />
       <Reviews head={h.reviews} />
-      <Faq faq={h.faq} />
+      <Faq faq={h.faq} className="seam-bottom" />
     </PageShell>
   );
 }
