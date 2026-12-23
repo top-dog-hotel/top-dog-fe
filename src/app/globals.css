@@ -515,3 +515,36 @@ body{font-size:15.5px}
   .rb{grid-template-columns:1fr}
   .rb-card{min-width:0}
 }
+
+/* ==========================================================================
+   Top Dog · внутренние страницы (гостиница, дрессировка, детсад, груминг), 23.12
+   Первый экран мягко растворяется в светлый блок ниже, стыки «тёмный/светлый»
+   между блоками тоже плавные. Главную не трогает.
+   ========================================================================== */
+.section.light{--sc:246,242,235}
+.section.light.ivory{--sc:239,232,220}
+.page-hero{isolation:isolate}
+.page-hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:var(--hero-fade);z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(246,242,235,0) 0%,rgba(246,242,235,.04) 18%,rgba(246,242,235,.14) 34%,
+    rgba(246,242,235,.32) 50%,rgba(246,242,235,.56) 66%,rgba(246,242,235,.8) 82%,var(--paper) 100%);
+}
+.page-hero .hero-content{z-index:2;padding-bottom:calc(var(--hero-fade) * .78)}
+main:has(> .page-hero) > .section.light:has(+ .section:not(.light)),
+main:has(> .page-hero) > .section:not(.light) + .section.light{position:relative;z-index:2}
+main:has(> .page-hero) > .section.light:has(+ .section:not(.light))::after,
+main:has(> .page-hero) > .section:not(.light) + .section.light::before{
+  content:"";position:absolute;left:0;right:0;height:var(--seam);pointer-events:none;z-index:0
+}
+main:has(> .page-hero) > .section.light:has(+ .section:not(.light))::after{top:100%;background:linear-gradient(0deg,
+  rgba(var(--sc),0) 0%,rgba(var(--sc),.02) 12%,rgba(var(--sc),.07) 24%,rgba(var(--sc),.16) 36%,rgba(var(--sc),.3) 48%,
+  rgba(var(--sc),.48) 60%,rgba(var(--sc),.67) 72%,rgba(var(--sc),.84) 84%,rgba(var(--sc),.95) 93%,rgb(var(--sc)) 100%)}
+main:has(> .page-hero) > .section:not(.light) + .section.light::before{bottom:100%;background:linear-gradient(180deg,
+  rgba(var(--sc),0) 0%,rgba(var(--sc),.02) 12%,rgba(var(--sc),.07) 24%,rgba(var(--sc),.16) 36%,rgba(var(--sc),.3) 48%,
+  rgba(var(--sc),.48) 60%,rgba(var(--sc),.67) 72%,rgba(var(--sc),.84) 84%,rgba(var(--sc),.95) 93%,rgb(var(--sc)) 100%)}
+main:has(> .page-hero) > .section.light > .wrap{position:relative;z-index:1}
+main:has(> .page-hero) > .section.light + .section:not(.light){padding-top:calc(clamp(56px,7vw,104px) + var(--seam) * .75);border-top:0}
+main:has(> .page-hero) > .section:not(.light):has(+ .section.light){padding-bottom:calc(clamp(56px,7vw,104px) + var(--seam) * .75)}
+@media (max-width:760px){
+  .page-hero .hero-content{padding-bottom:calc(var(--hero-fade) * .7)}
+}
