@@ -5,13 +5,14 @@ import { reviewSources } from '@/config/reviews';
 import { Rich } from './ui';
 
 /** Шесть фото на главной (из public/gallery). Подписи берём из gallery.alts. */
-const STRIP: { id: string; pos?: string }[] = [
-  { id: 'vip-1' },
-  { id: 'comfort-2' },
-  { id: 'dc-6618', pos: '50% 70%' },
-  { id: 'std-2' },
-  { id: 'dc-6620', pos: '50% 0%' },
-  { id: 'vip-2' },
+/** w/h — размер полного файла (1000 px). Рядом лежит превью *-500.webp для телефона и обычных экранов. */
+const STRIP: { id: string; w: number; h: number; pos?: string }[] = [
+  { id: 'vip-1', w: 1000, h: 1252 },
+  { id: 'comfort-2', w: 1000, h: 750 },
+  { id: 'dc-6618', w: 1000, h: 1778, pos: '50% 70%' },
+  { id: 'std-2', w: 1000, h: 1333 },
+  { id: 'dc-6620', w: 1000, h: 977, pos: '50% 0%' },
+  { id: 'vip-2', w: 1000, h: 1333 },
 ];
 
 /** Лента фото на главной со ссылкой на всю галерею */
@@ -34,7 +35,17 @@ export function GalleryStrip({ locale, g, more }: { locale: Locale; g: GalleryCo
           {STRIP.map((p) => (
             <figure key={p.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/gallery/${p.id}.webp`} alt={g.alts[p.id] ?? ''} loading="lazy" decoding="async" style={p.pos ? { objectPosition: p.pos } : undefined} />
+              <img
+                src={`/gallery/${p.id}-500.webp`}
+                srcSet={`/gallery/${p.id}-500.webp 500w, /gallery/${p.id}.webp 1000w`}
+                sizes="(max-width:760px) 50vw, 25vw"
+                width={p.w}
+                height={p.h}
+                alt={g.alts[p.id] ?? ''}
+                loading="lazy"
+                decoding="async"
+                style={p.pos ? { objectPosition: p.pos } : undefined}
+              />
             </figure>
           ))}
         </div>
