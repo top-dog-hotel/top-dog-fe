@@ -2,7 +2,7 @@ import { GALLERY_CATS, type GalleryCat, type GalleryContent } from '@/content/ty
 import { Rich } from './ui';
 
 /**
- * Фото галереи. Новое фото: положить webp шириной 1000 в public/gallery/,
+ * Фото галереи. Новое фото: положить webp шириной 1000 и превью шириной 500 (имя-500.webp) в public/gallery/,
  * добавить строку сюда и подпись в gallery.alts во всех трёх языках.
  * Вкладка появляется, только когда в ней есть фото.
  */
@@ -42,7 +42,7 @@ export function Gallery({ g }: { g: GalleryContent }) {
               <figure key={p.id} data-cat={p.cat}>
                 <a href={`/gallery/${p.id}.webp`} target="_blank" rel="noopener">
                   {/* eslint-disable-next-line @next/next/no-img-element -- статический экспорт */}
-                  <img src={`/gallery/${p.id}.webp`} width={p.w} height={p.h} alt={g.alts[p.id]} loading="lazy" decoding="async" style={p.pos ? { objectPosition: p.pos } : undefined} />
+                  <img src={`/gallery/${p.id}.webp`} srcSet={`/gallery/${p.id}-500.webp 500w, /gallery/${p.id}.webp 1000w`} sizes="(max-width:760px) 50vw, 33vw" width={p.w} height={p.h} alt={g.alts[p.id]} loading="lazy" decoding="async" style={p.pos ? { objectPosition: p.pos } : undefined} />
                 </a>
               </figure>
             ))}

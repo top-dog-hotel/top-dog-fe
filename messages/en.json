@@ -28,12 +28,12 @@
       "also": "Also at Top Dog",
       "contacts": "Contacts"
     },
-    "rights": "Top Dog Armenian Cynological Federation",
+    "rights": "Top Dog · Armenian Cynological Federation",
     "address": {
       "label": "Address",
-      "lines": "65 Aygegortsneri Street\nMerdzavan, Armavir Province, Armenia",
+      "lines": "Yerevan, Armenia",
       "map": "Open in Maps",
-      "short": "65 Aygegortsneri Street, Merdzavan"
+      "short": "Yerevan"
     },
     "phonesLabel": "Phones",
     "emailLabel": "Email",
@@ -70,7 +70,7 @@
     },
     "daycare": {
       "name": "Daycare",
-      "short": "Walks, play and time with other dogs while you’re busy.",
+      "short": "Play-area time, games and other dogs’ company while you’re busy.",
       "price": "from 12,000 ֏ per day",
       "alt": "Dogs on the Top Dog play area"
     },
@@ -104,7 +104,7 @@
   "form": {
     "eyebrow": "Top Dog",
     "title": "Where shall we start?",
-    "desc": "A few details will help us get oriented.",
+    "desc": "A few details will help us point you in the right direction.",
     "service": "What are you interested in?",
     "general": "Help me choose a service",
     "from": "Arrival date",
@@ -140,8 +140,8 @@
   },
   "home": {
     "meta": {
-      "title": "Top Dog — dog training, hotel and daycare near Yerevan",
-      "description": "Dog training, a dog hotel with Standard, Comfort, VIP and Home rooms, daycare and grooming on our own grounds in Merdzavan, near Yerevan. Armenian Cynological Federation.",
+      "title": "Top Dog — dog training, hotel and daycare in Yerevan",
+      "description": "Dog training, a dog hotel, daycare and grooming in Yerevan. Our own 1,000 m² play area, photo and video updates. Armenian Cynological Federation.",
       "ogAlt": "A dog by a mountain lake in Armenia"
     },
     "hero": {
@@ -165,7 +165,7 @@
       "items": [
         {
           "title": "Professional dog training",
-          "text": "Top Dog is built on the Armenian Cynological Federation. Your dog is in the hands of professional trainers."
+          "text": "Top Dog works within the Armenian Cynological Federation. Your dog is in the hands of professional trainers."
         },
         {
           "title": "Watched over",
@@ -177,7 +177,7 @@
         },
         {
           "title": "Your dog, your rules",
-          "text": "We agree on diet, routine, walks and health needs with you in advance."
+          "text": "We agree on diet, routine, play-area time and health needs with you in advance."
         }
       ]
     },
@@ -195,17 +195,17 @@
       "rooms": [
         {
           "name": "Standard",
-          "text": "Compact room, two walks a day",
+          "text": "Compact room, play area twice a day",
           "price": "10,000 ֏ / day"
         },
         {
           "name": "Comfort",
-          "text": "Larger room, soft bed, longer walks",
+          "text": "Larger room, soft bed, more play-area time",
           "price": "15,000 ֏ / day"
         },
         {
           "name": "VIP",
-          "text": "Sofa and TV, a personal dog handler, play-area access",
+          "text": "Sofa and TV, a personal dog trainer, play-area access",
           "price": "20,000 ֏ / day"
         },
         {
@@ -257,7 +257,7 @@
         },
         {
           "q": "Where are you located?",
-          "a": "In Merdzavan village, just west of Yerevan: 65 Aygegortsneri Street. Transfer within Yerevan can be arranged."
+          "a": "In Yerevan. We’ll send the exact address and a map pin on WhatsApp. Transfer within Yerevan: 5,000 ֏ one way, free both ways for stays of 60,000 ֏ or more."
         },
         {
           "q": "What should we discuss before a stay?",
@@ -269,8 +269,8 @@
   "pages": {
     "training": {
       "meta": {
-        "title": "Dog training near Yerevan — Top Dog",
-        "description": "Puppy course, general obedience, urban dog course, behaviour correction, agility and group classes. Prices and booking.",
+        "title": "Dog training in Yerevan — Top Dog",
+        "description": "Puppy course, general obedience, urban dog course, behaviour correction, agility and group classes. First session with assessment: 30,000 ֏, transfer included.",
         "ogAlt": "A trainer working with a shepherd dog"
       },
       "hero": {
@@ -367,14 +367,14 @@
     },
     "hotel": {
       "meta": {
-        "title": "Dog hotel near Yerevan from 10,000 ֏ | Top Dog",
-        "description": "Dog boarding in Standard, Comfort, VIP and Home rooms: walks, feeding on your schedule, video monitoring, photos and videos. From 10,000 ֏ per day.",
+        "title": "Dog hotel in Yerevan from 10,000 ֏ | Top Dog",
+        "description": "Dog boarding in Standard, Comfort, VIP and Home rooms: a 1,000 m² play area, feeding on your schedule, video monitoring, photos and videos. From 10,000 ֏ per day.",
         "ogAlt": "A Spitz on the sofa in a VIP room"
       },
       "hero": {
         "eyebrow": "Dog hotel",
         "title": "You have plans. <em>Your dog has Top Dog.</em>",
-        "lead": "Short or long stays in Standard, Comfort, VIP and Home rooms. We feed your dog’s own food on its usual schedule, take it for walks, control the climate in every room and send you photos and videos.",
+        "lead": "Short or long stays in Standard, Comfort, VIP and Home rooms. We feed your dog’s own food on its usual schedule, take it out to the play area, control the climate in every room and send you photos and videos.",
         "alt": "A Spitz on the sofa in a VIP room",
         "cta": "Book a stay",
         "chip": "from 10,000 ֏ per day"
@@ -385,7 +385,7 @@
         "items": [
           {
             "title": "Booking",
-            "text": "Dates, room category and your dog’s needs. We confirm your booking and agree on the details."
+            "text": "We agree the dates, room category and your dog’s needs, and secure your booking."
           },
           {
             "title": "Check-in",
@@ -393,7 +393,7 @@
           },
           {
             "title": "The stay",
-            "text": "Walks, routine and our team’s care. You receive photos and videos."
+            "text": "Play area, routine and our team’s care. You receive photos and videos."
           },
           {
             "title": "Check-out",
@@ -419,7 +419,7 @@
           },
           {
             "q": "How will I know how my dog is doing?",
-            "a": "We send photos and videos of walks and play about every two days and on request. The complex is under video monitoring; camera access is for our team only."
+            "a": "We send photos and videos from the play area about every two days and on request. The complex is under video monitoring; camera access is for our team only."
           }
         ]
       },
@@ -434,10 +434,10 @@
             "alt": "A Standard room at Top Dog",
             "features": [
               "Compact room",
-              "Two walks a day — morning and evening",
+              "Play area twice a day — morning and evening",
               "A resting place and metal bowls"
             ],
-            "cta": "Book a stay Standard"
+            "cta": "Book Standard"
           },
           {
             "id": "comfort",
@@ -448,10 +448,10 @@
               "More spacious than Standard",
               "A soft bed and upgraded bowls",
               "Toys based on your dog’s preferences",
-              "Longer walks",
+              "More play-area time",
               "Socialising with other dogs if compatible and with your consent"
             ],
-            "cta": "Book a stay Comfort"
+            "cta": "Book Comfort"
           },
           {
             "id": "vip",
@@ -461,12 +461,12 @@
             "features": [
               "Sofa and TV",
               "Upgraded bowls and toys based on your dog’s preferences",
-              "A personal dog handler",
-              "An individual walking and activity programme",
+              "A personal dog trainer",
+              "An individual activity programme on the play area",
               "Access to the play area in line with your dog’s routine",
-              "Stays of 10 days or more: a bath and coat brushing before departure, on us"
+              "Stays of 10 days or more: a care package before departure, on us — bath, brushing, ear cleaning and nail trim"
             ],
-            "cta": "Book a stay VIP"
+            "cta": "Book VIP"
           },
           {
             "id": "home",
@@ -475,7 +475,7 @@
             "alt": "The Home room at Top Dog",
             "features": [
               "A personal dog sitter stays with your dog day and night",
-              "Your dog sleeps in the sitter's room (~16 m²); they walk together",
+              "Your dog sleeps in the sitter's room (~16 m²); they go out to the play area together",
               "The sitter feeds your dog and sends photos and videos"
             ],
             "cta": "Book Home"
@@ -491,7 +491,7 @@
           "Your dog’s own food on your schedule",
           "Bowls are provided — no need to bring your own",
           "Home-cooked food to your recipe by arrangement, at extra cost",
-          "Individual walks without contact with other dogs, on request",
+          "Play-area time without other dogs, on request",
           "Video monitoring; photos and videos about every two days and on request"
         ],
         "transfer": {
@@ -506,14 +506,14 @@
     },
     "daycare": {
       "meta": {
-        "title": "Dog daycare near Yerevan — Top Dog",
-        "description": "Daytime dog care: group play, walks, socialising and a photo report. Single visit 12,000 ֏, with transfer 15,000 ֏. Monthly passes with transfer.",
+        "title": "Dog daycare in Yerevan — Top Dog",
+        "description": "Daytime dog care: group play, a 1,000 m² play area, socialising and a photo report. Single visit 12,000 ֏, with transfer 15,000 ֏. Monthly passes with transfer.",
         "ogAlt": "Dogs on the Top Dog play area"
       },
       "hero": {
         "eyebrow": "Daycare",
         "title": "Daytime care <em>while you’re busy.</em>",
-        "lead": "Your dog spends the day at Top Dog: walks, play, exercise and time with compatible dogs. No overnight stay — by evening it’s back home.",
+        "lead": "Your dog spends the day at Top Dog: play area, games, exercise and time with compatible dogs. No overnight stay — by evening it’s back home.",
         "alt": "Dogs on the Top Dog play area",
         "cta": "Sign up",
         "chip": "Single visit — 12,000 ֏ · with transfer 15,000 ֏"
@@ -568,7 +568,7 @@
         "title": "A day at Top Dog",
         "items": [
           "Group play",
-          "Walks",
+          "1,000 m² play area",
           "Socialising, matched for compatibility",
           "Photo report"
         ]
@@ -576,7 +576,7 @@
     },
     "grooming": {
       "meta": {
-        "title": "Dog grooming near Yerevan — Top Dog",
+        "title": "Dog grooming in Yerevan — Top Dog",
         "description": "Bathing and hygiene care tailored to breed and coat, from 20,000 ֏. Exact price from a photo of your dog. Book via WhatsApp.",
         "ogAlt": "A groomer brushing a poodle"
       },
@@ -627,14 +627,14 @@
             "text": "Procedures agreed with the groomer."
           }
         ],
-        "note": "VIP stays of 10 days or more include a bath and coat brushing before departure, on us."
+        "note": "VIP stays of 10 days or more include a care package before departure, on us: bath, brushing, ear cleaning and nail trim."
       }
     }
   },
   "gallery": {
     "meta": {
       "title": "Top Dog gallery — hotel rooms and the daycare playground",
-      "description": "Real photos of Top Dog in Merdzavan: Standard, Comfort and VIP rooms, the daycare playground and our guests.",
+      "description": "Real photos of Top Dog in Yerevan: Standard, Comfort and VIP rooms, the daycare playground and our guests.",
       "ogAlt": "Photos of the Top Dog dog centre"
     },
     "eyebrow": "Gallery",
@@ -656,6 +656,6 @@
       "dc-6618": "Dogs playing on the agility playground",
       "dc-6619": "A shepherd on the daycare playground"
     },
-    "cta": "Want to see it in person? Come to Merdzavan and we’ll show you around."
+    "cta": "Want to see it in person? Message us on WhatsApp and we’ll arrange a visit."
   }
 }

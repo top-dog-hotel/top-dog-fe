@@ -9,7 +9,8 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ['', ...DIRECTION_IDS, 'gallery'];
   return paths.flatMap((path) => {
-    const languages = Object.fromEntries(routing.locales.map((l) => [l, pageUrl(l, path)]));
+    const languages: Record<string, string> = Object.fromEntries(routing.locales.map((l) => [l, pageUrl(l, path)]));
+    languages['x-default'] = pageUrl(routing.defaultLocale, path);
     return routing.locales.map((locale) => ({
       url: pageUrl(locale, path),
       lastModified: new Date(),

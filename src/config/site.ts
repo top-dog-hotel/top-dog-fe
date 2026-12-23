@@ -22,7 +22,6 @@ export const siteConfig = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://top-dog.am').replace(/\/$/, ''),
   name: 'Top Dog',
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? '',
-  ogImage: '/og-image.jpg',
 
   /** Порядок важен: сначала 93, затем 44 (kb/01). Номер 96 не используем. */
   phones: [
@@ -35,16 +34,14 @@ export const siteConfig = {
   /** Почта: пересылка Forward Email → Gmail Артёма, проверена 12.12.2026 */
   email: 'info@top-dog.am' as string | null,
 
+  /** Публично адрес — только «Ереван» (правило Артёма). Полный адрес и точку отправляем клиенту лично в WhatsApp. */
   address: {
-    street: 'Aygegortsneri 65',
-    locality: 'Merdzavan',
-    region: 'Armavir',
-    postalCode: '1139',
+    locality: 'Yerevan',
     country: 'AM',
   },
 
-  /** Точка на карте (кнопка «Открыть на карте») */
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aygegortsneri+65%2C+Merdzavan%2C+Armenia',
+  /** Кнопка «Открыть на карте» ведёт на карточку Top Dog в Google Картах (та же, что в отзывах) */
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Top+Dog&query_place_id=ChIJhfmZMA-VakARH7WEnG9A78k',
 
   social: [
     { id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${whatsappNumber}` },
