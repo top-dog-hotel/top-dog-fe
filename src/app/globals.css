@@ -501,10 +501,10 @@ body{font-size:15.5px}
 }
 @media (max-width:760px){
   .hero:not(.page-hero){min-height:0}
-  .hero-media{width:auto;inset:auto;height:68svh;min-height:440px}
+  .hero:not(.page-hero) .hero-media{width:auto;inset:auto;height:68svh;min-height:440px}
   /* на телефоне лапы и камень видны над заголовком */
-  .hero-media img{object-position:50% 74%}
-  .hero-media::after{background:
+  .hero:not(.page-hero) .hero-media img{object-position:50% 74%}
+  .hero:not(.page-hero) .hero-media::after{background:
     linear-gradient(0deg,var(--ink) 0%,rgba(13,12,11,.6) 14%,rgba(13,12,11,0) 34%),
     linear-gradient(180deg,rgba(13,12,11,.8) 0%,rgba(13,12,11,.35) 14%,rgba(13,12,11,0) 28%)}
   .hero:not(.page-hero) .hero-content{margin-top:-40px;padding-bottom:calc(var(--hero-fade) * .7)}
