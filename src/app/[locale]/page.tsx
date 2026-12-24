@@ -27,8 +27,8 @@ export default async function HomePage({ params }: Props) {
   return (
     <PageShell locale={locale} m={m} path="" topic="general">
       <Hero hero={h.hero} image="hero" topic="general" />
-      <Why why={h.why} />
       <Directions locale={locale} head={h.directions} c={m.common} services={m.services} />
+      <Why why={h.why} />
       <HotelBand locale={locale} hotel={h.hotel} />
       <GalleryStrip locale={locale} g={m.gallery} more={h.galleryMore} />
       <Steps steps={h.steps} className="before-seam" />

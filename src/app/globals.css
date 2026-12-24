@@ -552,3 +552,26 @@ main:has(> .page-hero) > .section:not(.light):has(+ .section.light){padding-bott
 /* Как считается стоимость номера — под карточками номеров */
 .rooms-calc{max-width:760px;margin:28px auto 0;padding:16px 20px;border-radius:14px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);font-size:15px;line-height:1.55;text-align:center;color:inherit}
 @media (max-width:760px){.rooms-calc{margin-top:20px;font-size:14px;text-align:left}}
+
+/* ==========================================================================
+   24.12 утро: главная глазами нового клиента на телефоне
+   1) услуги и цены сразу после первого экрана (раньше — после блока «Почему»)
+   2) на телефоне заголовок и обе кнопки видны на первом экране
+   3) «Также в Top Dog» на телефоне — компактная сетка 2×2, а не 4 экрана
+   ========================================================================== */
+.hero + #directions{padding-top:clamp(8px,2vw,32px)}
+#directions + .section.light{padding-top:clamp(40px,5vw,80px)}
+@media (max-width:760px){
+  .hero:not(.page-hero) .hero-media{height:46svh;min-height:300px}
+  .hero:not(.page-hero) .hero-media img{object-position:50% 78%}
+  .hero:not(.page-hero) .hero-content{margin-top:-28px;padding-bottom:calc(var(--hero-fade) * .55)}
+  .hero:not(.page-hero) h1{margin:12px 0 14px}
+  .hero:not(.page-hero) .hero-actions{margin-top:20px;gap:10px}
+  #directions .minor-grid{grid-template-columns:1fr 1fr;gap:0 14px;border-top:0}
+  #directions .minor,#directions .minor+.minor{padding:16px 0 18px;border:0;gap:8px}
+  #directions .minor .mimg{aspect-ratio:1/1;margin-bottom:2px}
+  #directions .minor h3{font-size:18px;line-height:1.2}
+  :lang(hy) #directions .minor h3{font-size:16px}
+  #directions .minor p{font-size:13px;line-height:1.45}
+  #directions .minor .link{font-size:11px}
+}
