@@ -6,7 +6,7 @@ import { siteConfig } from '@/config/site';
  * Без NEXT_PUBLIC_GA_ID вызовы просто ничего не делают.
  */
 export type AnalyticsEvent =
-  | { name: 'generate_lead'; params: { method: 'whatsapp_form' | 'callback'; service: string } }
+  | { name: 'generate_lead'; params: { method: 'whatsapp_form' | 'whatsapp_direct' | 'callback'; service: string } }
   | { name: 'click_to_call'; params: { phone: string; place: string } }
   | { name: 'open_service'; params: { service: string } }
   | { name: 'select_room'; params: { room: string } }
