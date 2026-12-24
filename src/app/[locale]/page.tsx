@@ -32,7 +32,7 @@ export default async function HomePage({ params }: Props) {
       <HotelBand locale={locale} hotel={h.hotel} />
       <GalleryStrip locale={locale} g={m.gallery} more={h.galleryMore} />
       <Steps steps={h.steps} className="before-seam" />
-      <ReviewsBand head={h.reviews} />
+      <ReviewsBand head={h.reviews} locale={locale} />
       <Reviews head={h.reviews} />
       <Faq faq={h.faq} className="seam-bottom" />
     </PageShell>

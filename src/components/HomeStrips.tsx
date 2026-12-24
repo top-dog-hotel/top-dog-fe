@@ -55,7 +55,7 @@ export function GalleryStrip({ locale, g, more }: { locale: Locale; g: GalleryCo
 }
 
 /** Полоска отзывов: оценки и ссылки на карточки Google и Яндекс. Текстов отзывов нет. */
-export function ReviewsBand({ head }: { head: HomeContent['reviews'] }) {
+export function ReviewsBand({ head, locale }: { head: HomeContent['reviews']; locale: Locale }) {
   if (reviewSources.length === 0) return null;
   return (
     <section className="reviews-band seam-top">
@@ -68,7 +68,7 @@ export function ReviewsBand({ head }: { head: HomeContent['reviews'] }) {
         </div>
         {reviewSources.map((r) => (
           <a className="rb-card" href={r.url} target="_blank" rel="noopener" key={r.id}>
-            <span className="rb-score">{r.rating.toFixed(1).replace('.', ',')}</span>
+            <span className="rb-score">{locale === 'en' ? r.rating.toFixed(1) : r.rating.toFixed(1).replace('.', ',')}</span>
             <span className="rb-src">{r.id === 'google' ? head.googleMaps : head.yandexMaps}</span>
             <span className="rb-stars" aria-label={`${r.rating}/5`}>
               ★★★★★

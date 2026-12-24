@@ -548,3 +548,7 @@ main:has(> .page-hero) > .section:not(.light):has(+ .section.light){padding-bott
 @media (max-width:760px){
   .page-hero .hero-content{padding-bottom:calc(var(--hero-fade) * .7)}
 }
+
+/* Как считается стоимость номера — под карточками номеров */
+.rooms-calc{max-width:760px;margin:28px auto 0;padding:16px 20px;border-radius:14px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);font-size:15px;line-height:1.55;text-align:center;color:inherit}
+@media (max-width:760px){.rooms-calc{margin-top:20px;font-size:14px;text-align:left}}

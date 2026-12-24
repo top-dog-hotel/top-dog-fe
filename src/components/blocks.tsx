@@ -65,6 +65,7 @@ export function Rooms({ rooms }: { rooms: HotelContent['rooms'] }) {
             </article>
           ))}
         </div>
+        {rooms.calc ? <p className="rooms-calc reveal">{rooms.calc}</p> : null}
       </div>
     </section>
   );

@@ -158,6 +158,8 @@ export interface GroomingContent extends DirectionBase {
 export interface HotelContent extends DirectionBase {
   rooms: SectionHead & {
     items: { id: RoomId; name: string; price: string; alt: string; features: string[]; cta: string }[];
+    /** Как считается стоимость, с примером из прайса */
+    calc?: string;
   };
   all: SectionHead & { items: string[]; transfer: { title: string; text: string }; cats?: { title: string; text: string } };
 }

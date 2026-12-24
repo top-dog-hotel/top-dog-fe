@@ -108,8 +108,21 @@ export function SiteInteractive({ form, close, services, rooms }: Props) {
       if (c) {
         e.preventDefault();
         const id = c.dataset.contact as Topic;
-        setTopic(services.some((s) => s.id === id) ? id : 'general');
         const r = c.dataset.room;
+        // Гостиница — через окно (даты и номер помогают ответить сразу).
+        // Остальное — сразу в WhatsApp с готовым первым сообщением, без лишнего шага.
+        if (id !== 'hotel' && !r) {
+          const serviceName = services.find((s) => s.id === id)?.name;
+          const url = `${WA_ACTION}?text=${encodeURIComponent(buildContactText(form.msg, { serviceName }))}`;
+          const w = window.open(url, '_blank');
+          if (w) {
+            w.opener = null;
+            closeMenu();
+            trackEvent({ name: 'generate_lead', params: { method: 'whatsapp_direct', service: id } });
+            return;
+          }
+        }
+        setTopic(services.some((s) => s.id === id) ? id : 'general');
         setRoom(r && rooms.includes(r) ? r : 'any');
         if (r) trackEvent({ name: 'select_room', params: { room: r } });
         setError('');
@@ -137,7 +150,7 @@ export function SiteInteractive({ form, close, services, rooms }: Props) {
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
-  }, [services, rooms]);
+  }, [services, rooms, form.msg]);
 
   const closeDialog = (d: HTMLDialogElement | null) => {
     if (!d) return;
