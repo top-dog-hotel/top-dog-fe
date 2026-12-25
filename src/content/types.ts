@@ -109,7 +109,7 @@ export interface CommonText {
   slogan: string;
   footer: { directions: string; also: string; contacts: string };
   rights: string;
-  address: { label: string; lines: string; map: string; short: string };
+  address: { label: string; lines: string; full: string };
   phonesLabel: string;
   emailLabel: string;
   socialLabel: string;

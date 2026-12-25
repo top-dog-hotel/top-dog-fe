@@ -142,9 +142,6 @@ export function ContactSection({ c, service }: { c: CommonText; service: Service
             <p className="cc-text">
               <Rich text={c.address.lines} />
             </p>
-            <a className="link cc-map" href={siteConfig.mapUrl} target="_blank" rel="noopener">
-              {c.address.map}
-            </a>
           </div>
           <div>
             <p className="cc-label">{c.phonesLabel}</p>
@@ -240,11 +237,7 @@ export function Footer({ locale, c, services }: { locale: Locale; c: CommonText;
                   Instagram @top_dog.am
                 </a>
               </li>
-              <li>
-                <a href={siteConfig.mapUrl} target="_blank" rel="noopener">
-                  {c.address.short}
-                </a>
-              </li>
+              <li className="footer-address">{c.address.full}</li>
             </ul>
           </div>
         </div>
