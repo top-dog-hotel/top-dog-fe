@@ -32,8 +32,7 @@
     "address": {
       "label": "Address",
       "lines": "Yerevan, Armenia",
-      "map": "Open in Maps",
-      "short": "Yerevan"
+      "full": "65 Aygegortsneri Street, Merdzavan, Armavir Province, Armenia"
     },
     "phonesLabel": "Phones",
     "emailLabel": "Email",

@@ -34,14 +34,11 @@ export const siteConfig = {
   /** Почта: пересылка Forward Email → Gmail Артёма, проверена 12.12.2026 */
   email: 'info@top-dog.am' as string | null,
 
-  /** Публично адрес — только «Ереван» (правило Артёма). Полный адрес и точку отправляем клиенту лично в WhatsApp. */
+  /** Публично адрес — только «Ереван». Полный адрес (дом 65) — только в подвале сайта: messages → common.address.full (Артём 25.12.2026). */
   address: {
     locality: 'Yerevan',
     country: 'AM',
   },
-
-  /** Кнопка «Открыть на карте» ведёт на карточку Top Dog в Google Картах (та же, что в отзывах) */
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Top+Dog&query_place_id=ChIJhfmZMA-VakARH7WEnG9A78k',
 
   social: [
     { id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${whatsappNumber}` },

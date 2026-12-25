@@ -58,7 +58,6 @@ export function buildLocalBusinessJsonLd(locale: Locale, name: string, descripti
       addressCountry: siteConfig.address.country,
     },
     areaServed: { '@type': 'City', name: 'Yerevan' },
-    hasMap: siteConfig.mapUrl,
     priceRange: '8 000–1 000 000 AMD',
     sameAs: siteConfig.social.filter((s) => s.id !== 'whatsapp').map((s) => s.href),
     availableLanguage: ['hy', 'ru', 'en'],
