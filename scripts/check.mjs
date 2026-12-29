@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 
 const errors = [];
-for (const f of ['app.js', 'i18n.js', 'content.js', 'meta.js']) execFileSync(process.execPath, ['--check', 'site/' + f]);
+for (const f of ['app.js', 'i18n.js', 'content.js', 'meta.js', 'lazy.js']) execFileSync(process.execPath, ['--check', 'site/' + f]);
 const window = {};
 for (const f of ['content.js', 'meta.js']) vm.runInNewContext(fs.readFileSync('site/' + f, 'utf8'), { window });
 const shape = (v) => v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape(v[k])])) : typeof v;
@@ -26,6 +26,7 @@ for (const f of all.filter((x) => /\.(html|css)$/.test(x))) {
   const refs = f.endsWith('.css') ? [...text.matchAll(/url\(["']?([^"')]+)/g)] : [...text.matchAll(/\b(?:src|href)="([^"]+)"/g)];
   for (const [, ref] of refs) if (!/^(https?:|tel:|mailto:|data:|#|%23|blob:)/.test(ref) && !exists(f, ref)) errors.push(`${f}: нет файла ${ref}`);
 }
+for (const f of JSON.parse(fs.readFileSync('out/lazy.js', 'utf8').match(/TopDogBackgrounds=(\[.*?\]);/)[1])) if (!fs.existsSync('out/' + f)) errors.push(`lazy.js: нет ${f}`);
 const app = fs.readFileSync('site/app.js', 'utf8') + fs.readFileSync('site/content.js', 'utf8');
 for (const [, ref] of app.matchAll(/['"`]((?:walk|gallery|service-|room-)[\w/-]*\.(?:webp|png|svg))['"`]/g))
   if (!fs.existsSync('site/assets/' + ref)) errors.push(`app.js: нет assets/${ref}`);

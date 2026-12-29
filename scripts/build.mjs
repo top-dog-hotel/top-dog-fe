@@ -33,8 +33,18 @@ fs.cpSync('site', 'out', { recursive: true });
 fs.cpSync('static', 'out', { recursive: true });
 write('out/.nojekyll', '');
 
+// Фоны ниже первого экрана грузит site/lazy.js: url(...) → var(--bg-N). Горы первого экрана (.scene) остаются обычной картинкой.
+const backgrounds = [];
+const css = read('site/styles.css').split('\n').map((line) => line.startsWith('.scene{') ? line : line.replace(/url\((assets\/(?:walk|studio)\/[\w-]+\.(?:webp|png)|assets\/mountain\.webp)\)/g, (m, f) => {
+  if (!backgrounds.includes(f)) backgrounds.push(f);
+  return `var(--bg-${backgrounds.indexOf(f)})`;
+})).join('\n');
+if (!css.includes('url(assets/mountain.webp)') || backgrounds.length > 99) throw new Error('Фоны: проверьте styles.css');
+write('out/styles.css', css + `\n:root{${backgrounds.map((f, n) => `--bg-${n}:linear-gradient(transparent 900${String(n).padStart(2, '0')}px,transparent 900${String(n).padStart(2, '0')}px)`).join(';')}}\n`);
+write('out/lazy.js', `window.TopDogBackgrounds=${JSON.stringify(backgrounds)};\n` + read('site/lazy.js'));
+
 const version = createHash('sha256');
-for (const f of ['styles.css', 'i18n.js', 'content.js', 'meta.js', 'app.js']) version.update(read('site/' + f));
+for (const f of ['styles.css', 'i18n.js', 'content.js', 'meta.js', 'app.js', 'lazy.js', '../scripts/build.mjs']) version.update(read('site/' + f));
 const v = version.digest('hex').slice(0, 10);
 
 const business = (l) => ({
@@ -77,6 +87,9 @@ for (const l of LANGS) for (const p of PAGES) {
   h = swap(h, 'Армения, Армавирская область, Мердзаван, ул. Айгегорцнери, 65', c.address);
   h = h.replace(/((?:href|src)="(?:\.\.\/)+(?:styles\.css|i18n\.js|content\.js|app\.js))"/g, `$1?v=${v}"`);
   h = swap(h, /<script defer src="((?:\.\.\/)+)app\.js/, `<script defer src="${p ? '../../' : '../'}meta.js?v=${v}"></script><script defer src="${p ? '../../' : '../'}app.js`);
+  h = swap(h, /(<script defer src="(?:\.\.\/)+app\.js\?v=\w+"><\/script>)/, h.match(/<script defer src="(?:\.\.\/)+app\.js\?v=\w+"><\/script>/)[0] + `<script defer src="${p ? '../../' : '../'}lazy.js?v=${v}"></script>`);
+  // На главной заранее качаем горы первого экрана, а не картинку второго
+  if (!p) h = swap(h, '<link rel="preload" as="image" href="../assets/walk/downhill.webp" fetchpriority="low">', '<link rel="preload" as="image" href="../assets/mountain.webp" fetchpriority="high">');
   // Главный текст — в HTML, чтобы его видели поиск и посетитель до запуска скриптов
   h = swap(h, /(<div class="hero-label">)[^<]*/, `<div class="hero-label">${c.kicker}`);
   h = swap(h, /(<div class="hero-label">[^<]*<\/div>)<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>/, `<div class="hero-label">${c.kicker}</div><h1>${c.headline}</h1>\n<p>${c.intro}</p>`);
