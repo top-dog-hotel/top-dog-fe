@@ -83,7 +83,7 @@ function route(){
 function render(){
  setLanguage(lang);data=TopDogContent[lang];
  press('[data-lang]',$('[data-lang="'+lang+'"]'));
- $('.contact-address').textContent=data.city;
+ $('.contact-address').textContent=data.address;
  if(!page)showServices();
  $('#service-select').innerHTML='<option value="general">'+t('Помогите выбрать услугу')+'</option>'+[...walk,...services.slice(4)].map((s,i)=>`<option value="${s.id}">${(data.pages[s.id]||data.extra[i-4]).name}</option>`).join('');
  if(page==='hotel')$('.rooms').innerHTML=data.rooms.map(([name,desc,price],i)=>`<button data-room="${i}" aria-controls="included"><strong>${name}</strong><span>${desc}</span><b>${price}</b></button>`).join('');
@@ -357,6 +357,8 @@ function pageCopy(){
   showYard();
   $('#reviews').innerHTML=`<div><p class="eyebrow">${t('Отзывы')}</p><h2>${d.reviewTitle}</h2></div>`+d.reviews.map(([href,label],i)=>`<a href="${href}" rel="noopener noreferrer" target="_blank"><strong>${d.scores[i][0]}</strong><span>${d.scores[i][1]}</span><small>${label} ↗</small></a>`).join('');
   $('.faq').innerHTML=d.faq;
+  const address=$('.faq details:nth-child(3) p');
+  address.textContent=address.textContent.replace(/^.*?(?=По Еревану|Երևանում գործում|Transfer within)/,d.address+'. ');
  }else $('#why').hidden=true;
  if(p){
   section(p.name,'#page-top .eyebrow');$('#page-top .eyebrow').href=url('')+'#directions';
@@ -377,7 +379,7 @@ function pageCopy(){
  const instagram='<a href="https://www.instagram.com/top_dog.am/" target="_blank" rel="noopener">Instagram @top_dog.am</a>';
  const email='<a href="mailto:info@top-dog.am">info@top-dog.am</a>';
  const socials=$('.social-links').outerHTML;
- $('.contact-info').innerHTML=`<small>${d.labels[0]}</small><p class="contact-address" data-no-translate>${d.city}</p><small>${d.labels[1]}</small><div class="phones">${phones}</div><small>${d.labels[2]}</small>${email}<small>${d.labels[3]}</small>${instagram}${socials}`;
+ $('.contact-info').innerHTML=`<small>${d.labels[0]}</small><p class="contact-address" data-no-translate>${d.address}</p><small>${d.labels[1]}</small><div class="phones">${phones}</div><small>${d.labels[2]}</small>${email}<small>${d.labels[3]}</small>${instagram}${socials}`;
  $('#directory').innerHTML=`<div><a class="brand" href="${url('')}"><img src="${image('logo.webp')}" alt="Top Dog" loading="lazy"></a>${home?'':'<p>'+d.slogan+'</p>'}</div><div><b>${t('Направления')}</b>${links}</div><div><b>${d.more}</b>${d.extra.map((s,i)=>`<button data-detail="${services[i+4].id}">${s.name}</button>`).join('')}</div><div><b>${d.nav[5]}</b>${phones+email+instagram}<p>${d.address}</p></div>`;
  $('footer').innerHTML=`<span>${d.copyright}</span><a href="#top" aria-label="${t('Наверх')}">${arrow}</a>`;
  $('.quick').innerHTML=`<button type="button" data-quick-menu aria-controls="menu" aria-expanded="false" aria-label="${t('Открыть меню')}"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button><a href="tel:+37493871010">${d.call}</a><button class="gold" data-contact="${p?page:'general'}">${d.whatsapp}</button>`;

@@ -1,7 +1,6 @@
 window.TopDogContent = {
   "ru": {
     "address": "Армения, Армавирская область, Мердзаван, ул. Айгегорцнери, 65",
-    "city": "Ереван, Армения",
     "why": "<div class=\"wrap why-grid\"><div class=\"reveal\"><span class=\"eyebrow\">Почему Top Dog</span><h2 class=\"h-l\">Один комплекс. <em>Одна команда.</em></h2><p class=\"why-text\">Когда дрессировка, проживание, дневной уход и груминг находятся в одном месте, собаке не нужно каждый раз привыкать к новым людям и правилам. Команда знает её характер, питание и привычки — и продолжает работу с того места, где остановилась.</p></div><ul class=\"why-list\"><li class=\"reveal\"><span class=\"num\">01</span><div><h3>Профессиональная кинология</h3><p>Top Dog развивается на базе Армянской кинологической федерации. С собаками работают кинологи.</p></div></li><li class=\"reveal\"><span class=\"num\">02</span><div><h3>Под присмотром</h3><p>Видеонаблюдение в комплексе, а вам — фото и видео собаки примерно раз в два дня и по запросу.</p></div></li><li class=\"reveal\"><span class=\"num\">03</span><div><h3>Своя территория</h3><p>Площадка 1 000 м² на территории комплекса 2 300 м².</p></div></li><li class=\"reveal\"><span class=\"num\">04</span><div><h3>По вашим правилам</h3><p>Питание, режим, время на площадке и особенности здоровья согласуем с вами заранее.</p></div></li></ul></div>",
     "reviews": [
       [
@@ -312,7 +311,6 @@ window.TopDogContent = {
   },
   "hy": {
     "address": "ՀՀ, Արմավիրի մարզ, Մերձավան, Այգեգործների փողոց 65",
-    "city": "Երևան, Հայաստան",
     "why": "<div class=\"wrap why-grid\"><div class=\"reveal\"><span class=\"eyebrow\">Ինչու Top Dog</span><h2 class=\"h-l\">Մեկ համալիր։ <em>Մեկ թիմ։</em></h2><p class=\"why-text\">Երբ վարժեցումը, կացությունը, ցերեկային խնամքը և գրումինգը մեկ վայրում են, շանը պետք չէ ամեն անգամ վարժվել նոր մարդկանց ու կանոնների։ Թիմը գիտի նրա բնավորությունը, սնունդը և սովորությունները և շարունակում է աշխատանքը այնտեղից, որտեղ կանգ էր առել։</p></div><ul class=\"why-list\"><li class=\"reveal\"><span class=\"num\">01</span><div><h3>Մասնագիտական կինոլոգիա</h3><p>Top Dog-ը զարգանում է Հայկական կինոլոգիական ֆեդերացիայի հիմքի վրա։ Շների հետ աշխատում են կինոլոգները։</p></div></li><li class=\"reveal\"><span class=\"num\">02</span><div><h3>Հսկողության տակ</h3><p>Տեսահսկում համալիրում, իսկ ձեզ՝ շան լուսանկարներ և տեսանյութեր՝ մոտավորապես երկու օրը մեկ և ըստ խնդրանքի։</p></div></li><li class=\"reveal\"><span class=\"num\">03</span><div><h3>Սեփական տարածք</h3><p>Հրապարակ՝ 1 000 մ², համալիրի ընդհանուր տարածքը՝ 2 300 մ²։</p></div></li><li class=\"reveal\"><span class=\"num\">04</span><div><h3>Ձեր կանոններով</h3><p>Սնունդը, ռեժիմը, հրապարակում անցկացվող ժամանակը և առողջության առանձնահատկությունները նախապես համաձայնեցնում ենք ձեզ հետ։</p></div></li></ul></div>",
     "reviews": [
       [
@@ -623,7 +621,6 @@ window.TopDogContent = {
   },
   "en": {
     "address": "65 Aygegortsneri Street, Merdzavan, Armavir Province, Armenia",
-    "city": "Yerevan, Armenia",
     "why": "<div class=\"wrap why-grid\"><div class=\"reveal\"><span class=\"eyebrow\">Why Top Dog</span><h2 class=\"h-l\">One complex. <em>One team.</em></h2><p class=\"why-text\">When training, boarding, daycare and grooming happen in one place, your dog doesn’t have to get used to new people and rules every time. Our team knows its character, diet and habits — and picks up exactly where it left off.</p></div><ul class=\"why-list\"><li class=\"reveal\"><span class=\"num\">01</span><div><h3>Professional dog training</h3><p>Top Dog works within the Armenian Cynological Federation. Your dog is in the hands of professional trainers.</p></div></li><li class=\"reveal\"><span class=\"num\">02</span><div><h3>Watched over</h3><p>Video monitoring across the complex, plus photos and videos of your dog about every two days and on request.</p></div></li><li class=\"reveal\"><span class=\"num\">03</span><div><h3>Our own grounds</h3><p>A 1,000 m² play area within a 2,300 m² complex.</p></div></li><li class=\"reveal\"><span class=\"num\">04</span><div><h3>Your dog, your rules</h3><p>We agree on diet, routine, play-area time and health needs with you in advance.</p></div></li></ul></div>",
     "reviews": [
       [

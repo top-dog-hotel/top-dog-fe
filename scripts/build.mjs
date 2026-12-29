@@ -74,7 +74,7 @@ for (const l of LANGS) for (const p of PAGES) {
   h = swap(h, /<html lang="\w+"/, `<html lang="${l}"`);
   h = swap(h, /<title>[^<]*<\/title>/, `<title>${esc(m.title)}</title>`);
   h = swap(h, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(m.description)}">`);
-  h = swap(h, 'Ереван, Армения', c.city);
+  h = swap(h, 'Армения, Армавирская область, Мердзаван, ул. Айгегорцнери, 65', c.address);
   h = h.replace(/((?:href|src)="(?:\.\.\/)+(?:styles\.css|i18n\.js|content\.js|app\.js))"/g, `$1?v=${v}"`);
   h = swap(h, /<script defer src="((?:\.\.\/)+)app\.js/, `<script defer src="${p ? '../../' : '../'}meta.js?v=${v}"></script><script defer src="${p ? '../../' : '../'}app.js`);
   // Главный текст — в HTML, чтобы его видели поиск и посетитель до запуска скриптов
