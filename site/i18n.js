@@ -1,0 +1,200 @@
+(() => {
+  'use strict';
+  const rows = [
+["Площадка Top Dog · визуализация будущей облицовки","Top Dog-ի հրապարակը · ապագա երեսպատման պատկերում","Top Dog grounds · proposed exterior finish"],
+["Иллюстрация по фотографии","Լուսանկարի հիման վրա արված պատկեր","Photo-based illustration"],
+["Две собаки на занятии в Top Dog","Երկու շուն Top Dog-ի պարապմունքի ժամանակ","Two dogs training at Top Dog"],
+["Четыре собаки на площадке Top Dog","Չորս շուն Top Dog-ի հրապարակում","Four dogs on the Top Dog training ground"],
+["Иллюстрация прогулки у горного водопада","Լեռնային ջրվեժի մոտ զբոսանքի նկարազարդում","Illustration of a walk by a mountain waterfall"],
+["Собака отдыхает дома после прогулки","Շունը զբոսանքից հետո հանգստանում է տանը","A dog resting at home after a walk"],
+["Зимняя прогулка с собакой","Ձմեռային զբոսանք շան հետ","A winter walk with a dog"],
+["Фото Top Dog","Top Dog-ի լուսանկար","Top Dog photo"],
+["Открыть фотографию","Բացել լուսանկարը","Open photo"],
+["Запросить звонок", "Զանգի հարցում", "Request a call"],
+["Перезвоните мне", "Հետ զանգահարեք ինձ", "Call me back"],
+["Укажите номер телефона и удобное время для звонка.", "Նշեք հեռախոսահամարը և զանգի հարմար ժամը։", "Enter your phone number and a convenient time to call."],
+["Ваш номер телефона", "Ձեր հեռախոսահամարը", "Your phone number"],
+["Удобное время для звонка (необязательно)", "Զանգի հարմար ժամը (ոչ պարտադիր)", "Convenient time to call (optional)"],
+["Например: сегодня после 18:00", "Օրինակ՝ այսօր 18:00-ից հետո", "For example: today after 18:00"],
+["Отправить запрос в WhatsApp", "Ուղարկել հարցումը WhatsApp-ով", "Send request via WhatsApp"],
+["Откроется WhatsApp с готовым запросом. Нажмите «Отправить» в чате, чтобы команда получила ваш номер. Время звонка согласуем в переписке.", "WhatsApp-ը կբացվի պատրաստի հարցումով։ Սեղմեք «Ուղարկել» զրույցում, որպեսզի թիմը ստանա ձեր համարը։ Զանգի ժամը կհամաձայնեցնենք նամակագրությամբ։", "WhatsApp will open with your request. Tap Send in the chat so our team receives your number. We’ll agree on the call time in the conversation."],
+["Пожалуйста, перезвоните мне.", "Խնդրում եմ հետ զանգահարել ինձ։", "Please call me back."],
+["Телефон: ", "Հեռախոս՝ ", "Phone: "],
+["Удобное время: ", "Հարմար ժամ՝ ", "Preferred time: "],
+["Укажите номер телефона с кодом страны.", "Նշեք հեռախոսահամարը երկրի կոդով։", "Enter your phone number including country code."],
+["1139, Армения, Мердзаван", "1139, Հայաստան, Մերձավան", "1139, Armenia, Merdzavan"],
+["ул. Айгегорцнери, 65", "Այգեգործների փողոց, 65", "65 Aygegortsneri Street"],
+    ["Во всех категориях: кормление дважды в день вашим кормом, утренние и вечерние прогулки, свежая вода, ежедневная уборка, видеонаблюдение и контроль кинолога.", "Բոլոր կատեգորիաներում՝ օրական երկու անգամ կերակրում ձեր տրամադրած կերով, առավոտյան և երեկոյան զբոսանքներ, թարմ ջուր, ամենօրյա մաքրություն, տեսահսկում և կինոլոգի հսկողություն։", "Every category includes twice-daily feeding with your own dog food, morning and evening walks, fresh water, daily cleaning, video monitoring and supervision by a dog trainer."],
+    ["Место для отдыха и миски — всё необходимое для проживания и регулярного ухода.", "Հանգստի տեղ և ամաններ՝ կացության ու կանոնավոր խնամքի համար անհրաժեշտ ամեն ինչ։", "A resting area and bowls — the essentials for a stay with regular care."],
+    ["Условия Standard, мягкая лежанка и индивидуально подобранные игры и активности с учётом характера и потребностей собаки.", "Standard-ի պայմանները, փափուկ պառկատեղ և շան բնավորությանն ու կարիքներին համապատասխան ընտրված խաղեր ու ակտիվություն։", "Everything in Standard, plus a soft dog bed and games and activities tailored to your dog’s character and needs."],
+    ["Условия Comfort, более комфортная мебель, телевизор, свободный доступ к выгульной зоне и площадке, дополнительное внимание и контроль.", "Comfort-ի պայմանները, ավելի հարմարավետ կահույք, հեռուստացույց, ազատ մուտք զբոսանքի գոտի և հրապարակ, լրացուցիչ ուշադրություն ու հսկողություն։", "Everything in Comfort, plus more comfortable furniture, a TV, free access to the walking area and grounds, and additional attention and supervision."],
+    ['Standard · Top Dog','Standard · Top Dog','Standard · Top Dog'],['Номер Standard в Top Dog','Standard սենյակ Top Dog-ում','Standard room at Top Dog'],
+    ['АРМЯНСКАЯ КИНОЛОГИЧЕСКАЯ ФЕДЕРАЦИЯ','ՀԱՅԿԱԿԱՆ ԿԻՆՈԼՈԳԻԱԿԱՆ ՖԵԴԵՐԱՑԻԱ','ARMENIAN CYNOLOGICAL FEDERATION'],
+    ['Художественный портрет малинуа','Մալինուայի գեղարվեստական դիմանկար','Artistic portrait of a Belgian Malinois'],
+    ['Наличие мест и бронирование подтверждает команда.','Տեղերի առկայությունն ու ամրագրումը հաստատում է թիմը։','Our team confirms availability and bookings.'],
+    ['Фотографии номеров','Սենյակների լուսանկարներ','Room photos'],['VIP','VIP','VIP'],['VIP · Top Dog','VIP · Top Dog','VIP · Top Dog'],['Comfort · Top Dog','Comfort · Top Dog','Comfort · Top Dog'],['Номер VIP в Top Dog','VIP սենյակ Top Dog-ում','VIP room at Top Dog'],['Номер Comfort в Top Dog','Comfort սենյակ Top Dog-ում','Comfort room at Top Dog'],['Увеличить фотографию номера','Մեծացնել սենյակի լուսանկարը','Enlarge the room photo'],['Смотреть номера','Դիտել սենյակները','View the rooms'],['Фотография номера Top Dog','Top Dog-ի սենյակի լուսանկար','Top Dog room photo'],['Художественное изображение направления','Ուղղության գեղարվեստական պատկեր','Artistic service image'],
+
+    ['Художественный портрет чёрной овчарки','Սև հովվաշան գեղարվեստական դիմանկար','Artistic portrait of a black German Shepherd'],
+    ['Top Dog — всё для жизни с собакой','Top Dog — ամեն ինչ շան հետ կյանքի համար','Top Dog — everything for life with your dog'],
+    ['Перейти к содержимому','Անցնել բովանդակությանը','Skip to content'],
+    ['Направления','Ուղղություններ','Services'],['Гостиница','Հյուրանոց','Dog hotel'],['Как мы работаем','Ինչպես ենք աշխատում','How we work'],['Контакты','Կապ','Contact'],['Связаться','Կապ հաստատել','Get in touch'],['Все направления','Բոլոր ուղղությունները','All services'],
+    ['TOP DOG · АРМЕНИЯ','TOP DOG · ՀԱՅԱՍՏԱՆ','TOP DOG · ARMENIA'],['Большой мир','Մի մեծ աշխարհ','A bigger world'],['для вашей','ձեր','for your'],['собаки.','շան համար։','dog.'],['Уход, обучение и время вместе.','Խնամք, վարժեցում և միասին անցկացրած ժամանակ։','Care, training and time together.'],['Всё начинается с понимания вашей собаки.','Ամեն ինչ սկսվում է ձեր շանը հասկանալուց։','It all starts with understanding your dog.'],['Выбрать направление','Ընտրել ուղղությունը','Explore our services'],['Помогите определиться','Օգնեք ընտրել','Help me choose'],['Гостиница · Детский сад · Кинологи','Հյուրանոց · Ցերեկային խնամք · Կինոլոգներ','Hotel · Daycare · Dog trainers'],
+    ['GOOD DAYS.','ԼԱՎ ՕՐԵՐ։','GOOD DAYS.'],['GREAT DOGS.','ՀՐԱՇԱԼԻ ՇՆԵՐ։','GREAT DOGS.'],['РЯДОМ С СОБАКАМИ.','ՇՆԵՐԻ ԿՈՂՔԻՆ։','HERE FOR DOGS.'],['РЯДОМ С ВАМИ.','ՁԵՐ ԿՈՂՔԻՆ։','HERE FOR YOU.'],['ОДИН ЦЕНТР · ВОСЕМЬ НАПРАВЛЕНИЙ','ՄԵԿ ԿԵՆՏՐՈՆ · ՈՒԹ ՈՒՂՂՈՒԹՅՈՒՆ','ONE CENTRE · EIGHT DIRECTIONS'],['Что нужно','Ի՞նչ է պետք','What do'],['вам?','ձեզ։','you need?'],['Выберите то, что важно сейчас.','Ընտրեք այն, ինչ հիմա կարևոր է։','Choose what matters right now.'],['О деталях поговорим лично.','Մանրամասները կքննարկենք անձամբ։','We’ll discuss the details together.'],
+    ['ФОТО ГОСТИНИЦЫ TOP DOG · VIP','TOP DOG ՀՅՈՒՐԱՆՈՑԻ ԼՈՒՍԱՆԿԱՐ · VIP','TOP DOG HOTEL PHOTO · VIP'],['КОГДА ВЫ УЕЗЖАЕТЕ','ԵՐԲ ԴՈՒՔ ՄԵԿՆՈՒՄ ԵՔ','WHILE YOU’RE AWAY'],['У вас — планы.','Դուք ծրագրեր ունեք։','You have plans.'],['У собаки —','Ձեր շունն ունի՝','Your dog has'],['Гостиница для краткосрочного и длительного проживания. Расскажите о собаке и датах поездки — вместе подберём подходящий вариант.','Հյուրանոց՝ կարճաժամկետ և երկարաժամկետ կացության համար։ Պատմեք ձեր շան և ուղևորության օրերի մասին, և միասին կընտրենք հարմար տարբերակը։','A hotel for short and long stays. Tell us about your dog and your travel dates, and we’ll help you choose a suitable option.'],['Условия категорий, питание и особенности ухода обсудим до заезда.','Կատեգորիաների պայմանները, սնունդը և խնամքի առանձնահատկությունները կքննարկենք մինչև ժամանումը։','We’ll discuss room categories, feeding and care needs before arrival.'],['Обсудить проживание','Քննարկել կացությունը','Discuss a stay'],['Нужен уход только днём?','Խնամք պետք է միայն ցերե՞կը։','Only need daytime care?'],
+    ['НАЧИНАЕМ С ЗНАКОМСТВА','ՍԿՍՈՒՄ ԵՆՔ ԾԱՆՈԹՈՒԹՅՈՒՆԻՑ','LET’S GET TO KNOW EACH OTHER'],['Сначала собака.','Նախ՝ ձեր շունը։','First, your dog.'],['Потом программа.','Հետո՝ ծրագիրը։','Then, a plan.'],['В основе Top Dog — работа кинологов','Top Dog-ի հիմքում կինոլոգների աշխատանքն է','Top Dog brings together dog training expertise'],['и внимание к конкретной задаче.','և ուշադրությունը կոնկրետ խնդրին։','and attention to your specific needs.'],['Вы рассказываете','Դուք պատմում եք','You tell us'],['Что нужно вам, какая у вас собака и к какому результату хотите прийти.','Ինչ է ձեզ պետք, ինչպիսի շուն ունեք և ինչ արդյունքի եք ցանկանում հասնել։','What you need, what your dog is like and what you want to achieve.'],['Мы предлагаем','Մենք առաջարկում ենք','We suggest'],['Обсуждаем подходящую услугу, формат, условия и стоимость.','Քննարկում ենք համապատասխան ծառայությունը, ձևաչափը, պայմաններն ու արժեքը։','We discuss a suitable service, format, terms and price.'],['Договариваемся','Պայմանավորվում ենք','We agree together'],['Согласовываем детали, заключаем договор и определяем следующий шаг — занятие, визит или проживание.','Համաձայնեցնում ենք մանրամասները, կնքում պայմանագիր և որոշում հաջորդ քայլը՝ պարապմունք, այց կամ կացություն։','We agree on the details, sign an agreement and decide on the next step: a session, visit or stay.'],
+    ['ПЕРЕД ЗНАКОМСТВОМ','ՄԻՆՉԵՎ ԾԱՆՈԹՈՒԹՅՈՒՆԸ','BEFORE WE MEET'],['Несколько','Մի քանի','A few'],['ответов.','պատասխան։','answers.'],['Как понять, какая услуга мне нужна?','Ինչպե՞ս հասկանալ՝ որ ծառայությունն է ինձ պետք։','How do I know which service I need?'],['Опишите вашу ситуацию в WhatsApp. Команда поможет выбрать направление и уточнит детали.','Նկարագրեք ձեր իրավիճակը WhatsApp-ում։ Մեր թիմը կօգնի ընտրել ուղղությունը և կճշտի մանրամասները։','Describe your situation on WhatsApp. Our team will help you choose a service and clarify the details.'],['Чем отличаются Standard, Comfort и VIP?','Ինչո՞վ են տարբերվում Standard, Comfort և VIP կատեգորիաները։','How do Standard, Comfort and VIP differ?'],['Это три категории размещения в гостинице. Напишите о собаке и датах поездки — мы расскажем об актуальных условиях каждой категории и поможем выбрать подходящую.','Սրանք հյուրանոցում կացության երեք կատեգորիաներն են։ Գրեք ձեր շան և ուղևորության օրերի մասին․ կներկայացնենք յուրաքանչյուր կատեգորիայի գործող պայմանները և կօգնենք ընտրել։','These are our three hotel room categories. Tell us about your dog and travel dates, and we’ll explain the current terms of each and help you choose.'],['Как узнать стоимость?','Ինչպե՞ս իմանալ արժեքը։','How can I find out the price?'],['Стоимость и условия обсудим после уточнения услуги, формата и потребностей вашей собаки. Можно начать с короткого сообщения.','Արժեքն ու պայմանները կքննարկենք ծառայությունը, ձևաչափը և ձեր շան կարիքները ճշտելուց հետո։ Կարող եք սկսել կարճ հաղորդագրությունից։','We’ll discuss pricing and terms once we understand the service, format and your dog’s needs. A short message is enough to get started.'],['Что уточнить перед проживанием?','Ի՞նչ ճշտել մինչև կացությունը։','What should we discuss before a stay?'],['До приезда обсудим необходимые документы, питание, привычки и особенности здоровья вашей собаки. Расскажите о важных нюансах заранее.','Մինչև ժամանումը կքննարկենք անհրաժեշտ փաստաթղթերը, սնունդը, սովորությունները և ձեր շան առողջության առանձնահատկությունները։ Կարևոր մանրամասների մասին տեղեկացրեք նախապես։','Before arrival, we’ll discuss the required documents, feeding, habits and your dog’s health needs. Please tell us about important details in advance.'],
+    ['ДАВАЙТЕ ПОЗНАКОМИМСЯ','ԵԿԵՔ ԾԱՆՈԹԱՆԱՆՔ','LET’S MEET'],['У каждой собаки','Յուրաքանչյուր շուն','Every dog has'],['своя история.','իր պատմությունն ունի։','a story.'],['Расскажите вашу.','Պատմեք ձերը։','Tell us yours.'],['Напишите команде Top Dog.','Գրեք Top Dog-ի թիմին։','Message the Top Dog team.'],['Начнём с того, что важно для вас.','Սկսենք այն ամենից, ինչ կարևոր է ձեզ համար։','Let’s start with what matters to you.'],['Написать в WhatsApp','Գրել WhatsApp-ով','Message on WhatsApp'],['Центр для собак · Армения','Շների կենտրոն · Հայաստան','Dog centre · Armenia'],['Дрессировка, гостиница, детский сад','Վարժեցում, հյուրանոց, ցերեկային խնամք','Training, hotel, daycare'],['и другие направления.','և այլ ուղղություններ։','and more.'],['Жизнь с собакой. Вместе.','Կյանքը շան հետ։ Միասին։','Life with your dog. Together.'],['Все направления','Բոլոր ուղղությունները','All services'],['Позвонить','Զանգահարել','Call us'],['Написать в WhatsApp','Գրել WhatsApp-ով','WhatsApp'],
+    ['НАПИШИТЕ TOP DOG','ԳՐԵՔ TOP DOG-ԻՆ','MESSAGE TOP DOG'],['С чего начнём?','Ինչի՞ց սկսենք։','Where shall we start?'],['Пара деталей поможет нам сориентироваться.','Մի քանի մանրամասները կօգնեն մեզ կողմնորոշվել։','A few details will help us understand what you need.'],['Что вас интересует?','Ի՞նչն է ձեզ հետաքրքրում։','What are you interested in?'],['Помогите выбрать услугу','Օգնեք ընտրել ծառայությունը','Help me choose a service'],['Дата заезда','Ժամանման ամսաթիվ','Arrival date'],['Дата выезда','Մեկնելու ամսաթիվ','Departure date'],['Категория номера','Սենյակի կատեգորիա','Room category'],['Помогите выбрать','Օգնեք ընտրել','Help me choose'],['Расскажите о вашей задаче','Պատմեք ձեր խնդրի մասին','Tell us what you need'],['(необязательно)','(ոչ պարտադիր)','(optional)'],['Перейти в WhatsApp','Անցնել WhatsApp','Continue to WhatsApp'],['Откроется WhatsApp с подготовленным текстом. Отправьте сообщение, чтобы начать диалог. Бронирование согласуем лично.','WhatsApp-ը կբացվի պատրաստված տեքստով։ Ուղարկեք հաղորդագրությունը՝ զրույցը սկսելու համար։ Ամրագրումը կհամաձայնեցնենք անձամբ։','WhatsApp will open with a prepared message. Send it to start the conversation. We’ll confirm bookings with you directly.'],['Или позвоните: +374 44 871010','Կամ զանգահարեք՝ +374 44 871010','Or call: +374 44 871010'],['VIP · Гостиница Top Dog','VIP · Top Dog հյուրանոց','VIP · Top Dog hotel'],['Обсудить с командой','Քննարկել թիմի հետ','Talk to our team'],
+    ['Дрессировка','Վարժեցում','Dog training'],['Детский сад','Ցերեկային խնամք','Daycare'],['Дополнительные услуги','Լրացուցիչ ծառայություններ','Additional services'],['Груминг','Գրումինգ','Grooming'],['Организация мероприятий','Միջոցառումների կազմակերպում','Events'],['Учебный центр','Ուսումնական կենտրոն','Learning centre'],['Благотворительность','Բարեգործություն','Charity'],
+    ['Понимать друг друга. Дома и в городе.','Հասկանալ միմյանց՝ տանը և քաղաքում։','Understand each other, at home and in the city.'],['От первых навыков щенка до коррекции поведения. Начнём с вашей задачи и подберём направление работы с кинологом.','Քոթոթի առաջին հմտություններից մինչև վարքագծի շտկում։ Կսկսենք ձեր խնդրից և կընտրենք կինոլոգի հետ աշխատանքի ուղղությունը։','From a puppy’s first skills to behaviour support. We’ll start with your needs and find a suitable training direction.'],['Воспитание щенков и социализация','Քոթոթների դաստիարակություն և սոցիալականացում','Puppy education and socialisation'],['Общий курс послушания и городская подготовка','Հնազանդության ընդհանուր դասընթաց և քաղաքային պատրաստում','General obedience and urban training'],['Коррекция поведения и специализированные направления','Վարքագծի շտկում և մասնագիտացված ուղղություններ','Behaviour support and specialised training'],['Формат занятий и программу согласуем после знакомства с вашей ситуацией.','Պարապմունքների ձևաչափն ու ծրագիրը կհամաձայնեցնենք ձեր իրավիճակին ծանոթանալուց հետո։','We’ll agree on the session format and programme once we understand your situation.'],['Обсудить занятия','Քննարկել պարապմունքները','Discuss training'],['Возраст собаки и что хотите изменить или освоить','Շան տարիքը և ինչ եք ցանկանում փոխել կամ սովորել','Your dog’s age and what you’d like to change or learn'],
+    ['Место для собаки, пока вы в отъезде.','Վայր ձեր շան համար, երբ դուք բացակայում եք։','A place for your dog while you’re away.'],['Краткосрочное и длительное проживание в Top Dog. Расскажите о собаке и планах поездки — подберём вариант размещения.','Կարճաժամկետ և երկարաժամկետ կացություն Top Dog-ում։ Պատմեք ձեր շան և ուղևորության ծրագրերի մասին․ կընտրենք կացության տարբերակը։','Short and long stays at Top Dog. Tell us about your dog and travel plans, and we’ll help you choose accommodation.'],['Три категории: Standard, Comfort и VIP','Երեք կատեգորիա՝ Standard, Comfort և VIP','Three categories: Standard, Comfort and VIP'],['Обсуждение питания, привычек и особенностей ухода','Սննդի, սովորությունների և խնամքի առանձնահատկությունների քննարկում','Discuss feeding, habits and care needs'],['Согласование дат, условий и необходимых документов','Օրերի, պայմանների և անհրաժեշտ փաստաթղթերի համաձայնեցում','Agree on dates, terms and required documents'],['Наличие мест и бронирование подтверждает команда. Фотография на сайте показывает VIP-номер.','Տեղերի առկայությունն ու ամրագրումը հաստատում է թիմը։ Կայքի լուսանկարում պատկերված է VIP սենյակ։','Our team confirms availability and bookings. The website photo shows a VIP room.'],['Порода, возраст и важные особенности собаки','Շան ցեղատեսակը, տարիքը և կարևոր առանձնահատկությունները','Your dog’s breed, age and important care needs'],
+    ['Дневной уход, пока вы заняты.','Ցերեկային խնամք, երբ դուք զբաղված եք։','Daytime care while you’re busy.'],['Дневное пребывание собаки в Top Dog. Обсудим ваш график и то, какой уход нужен собаке в течение дня.','Շան ցերեկային կացություն Top Dog-ում։ Կքննարկենք ձեր ժամանակացույցը և օրվա ընթացքում շանը անհրաժեշտ խնամքը։','Daytime stays at Top Dog. We’ll discuss your schedule and the care your dog needs during the day.'],['Уход в дневное время','Խնամք ցերեկային ժամերին','Care during the day'],['Знакомство с привычками и потребностями собаки','Ծանոթացում շան սովորություններին և կարիքներին','Getting to know your dog’s habits and needs'],['Согласование графика посещений','Այցելությունների ժամանակացույցի համաձայնեցում','Agree on a visiting schedule'],['Режим, условия приёма и подходящий формат уточняются индивидуально.','Ռեժիմը, ընդունման պայմանները և հարմար ձևաչափը ճշտվում են անհատապես։','We’ll discuss routines, admission requirements and the right format individually.'],['Подобрать дневной уход','Ընտրել ցերեկային խնամքը','Find suitable daycare'],['Какая у вас собака и в какие дни нужен уход?','Ինչպիսի՞ շուն ունեք և ո՞ր օրերին է խնամք անհրաժեշտ։','Tell us about your dog and which days you need care.'],
+    ['Документы, профилактические процедуры, перевозка, помощь в уходе.','Փաստաթղթեր, կանխարգելիչ ընթացակարգեր, տեղափոխում, խնամքի աջակցություն։','Documents, preventive procedures, transport, care support.'],['Помощь с сопутствующими задачами владельца. Расскажите, что нужно организовать, и мы уточним возможный формат.','Աջակցություն տիրոջ լրացուցիչ հարցերում։ Պատմեք, թե ինչ է պետք կազմակերպել, և մենք կճշտենք հնարավոր ձևաչափը։','Support with the practical tasks of dog ownership. Tell us what you need to arrange and we’ll discuss the available options.'],['Микрочипирование и ветеринарные документы','Միկրոչիպավորում և անասնաբուժական փաստաթղթեր','Microchipping and veterinary documents'],['Вакцинация и обработки от паразитов','Պատվաստում և մակաբույծների դեմ մշակումներ','Vaccination and parasite treatments'],['Перевозка и подготовка к поездке','Տեղափոխում և ուղևորության նախապատրաստում','Transport and travel preparation'],['Состав услуги, процедуры и документы согласуем под вашу задачу.','Ծառայության կազմը, ընթացակարգերն ու փաստաթղթերը կհամաձայնեցնենք ըստ ձեր խնդրի։','We’ll agree on the service, procedures and documents for your specific needs.'],['Обсудить задачу','Քննարկել խնդիրը','Discuss your needs'],['Какая помощь нужна? Если речь о поездке — куда и когда?','Ի՞նչ օգնություն է պետք։ Եթե ուղևորություն է՝ ո՞ւր և ե՞րբ։','What help do you need? If you’re travelling, where and when?'],
+    ['Купание и гигиенический уход.','Լոգանք և հիգիենիկ խնամք։','Bathing and hygiene care.'],['Уход за собакой с учётом её особенностей. Расскажите о породе, шерсти и о том, какая процедура нужна.','Խնամք՝ հաշվի առնելով շան առանձնահատկությունները։ Պատմեք ցեղատեսակի, մորթու և անհրաժեշտ ընթացակարգի մասին։','Care tailored to your dog. Tell us about their breed, coat and the treatment you need.'],['Купание','Լոգանք','Bathing'],['Гигиенический уход','Հիգիենիկ խնամք','Hygiene care'],['Согласование объёма процедур перед визитом','Ընթացակարգերի ծավալի համաձայնեցում մինչև այցը','Agree on treatments before your visit'],['Уточним возможность нужной процедуры, стоимость и время записи.','Կճշտենք անհրաժեշտ ընթացակարգի հնարավորությունը, արժեքը և գրանցման ժամը։','We’ll confirm treatment availability, price and appointment time.'],['Обсудить уход','Քննարկել խնամքը','Discuss grooming'],['Порода, размер собаки и желаемый уход','Շան ցեղատեսակը, չափը և ցանկալի խնամքը','Your dog’s breed, size and the care you need'],
+    ['Собираться вместе. На территории Top Dog.','Հավաքվել միասին՝ Top Dog-ի տարածքում։','Come together at Top Dog.'],['Обсудим вашу идею мероприятия и возможность проведения на территории Top Dog.','Կքննարկենք ձեր միջոցառման գաղափարը և այն Top Dog-ի տարածքում անցկացնելու հնարավորությունը։','Let’s discuss your event idea and the possibility of hosting it at Top Dog.'],['Расскажите о событии и желаемом формате','Պատմեք միջոցառման և ցանկալի ձևաչափի մասին','Tell us about the event and your preferred format'],['Укажите дату и примерное число участников','Նշեք ամսաթիվը և մասնակիցների մոտավոր թիվը','Share the date and approximate number of guests'],['Вместе обсудим площадку и организационные детали','Միասին կքննարկենք տարածքն ու կազմակերպչական մանրամասները','We’ll discuss the venue and arrangements together'],['Доступность территории, условия и состав услуг согласуются отдельно.','Տարածքի հասանելիությունը, պայմաններն ու ծառայությունների կազմը համաձայնեցվում են առանձին։','Venue availability, terms and services are agreed separately.'],['Обсудить мероприятие','Քննարկել միջոցառումը','Discuss an event'],['Какое событие планируете, когда и на сколько человек?','Ի՞նչ միջոցառում եք ծրագրում, ե՞րբ և քանի՞ հոգու համար։','What event are you planning, when and for how many people?'],
+    ['Для людей, которым интересна кинология.','Մարդկանց համար, ովքեր հետաքրքրված են կինոլոգիայով։','For people interested in working with dogs.'],['Обучающее направление Top Dog для людей, которые хотят больше знать о работе с собаками.','Top Dog-ի ուսումնական ուղղությունը նրանց համար է, ովքեր ցանկանում են ավելին իմանալ շների հետ աշխատանքի մասին։','Top Dog’s learning direction for people who want to know more about working with dogs.'],['Уточните интересующую тему и ваш опыт','Նշեք ձեզ հետաքրքրող թեման և ձեր փորձը','Tell us your area of interest and experience'],['Узнайте о программе и формате обучения','Տեղեկացեք ուսուցման ծրագրի և ձևաչափի մասին','Ask about the programme and learning format'],['Обсудите условия участия с командой','Թիմի հետ քննարկեք մասնակցության պայմանները','Discuss participation terms with our team'],['Актуальные программы и даты уточняйте у команды учебного центра.','Գործող ծրագրերն ու ամսաթվերը ճշտեք ուսումնական կենտրոնի թիմից։','Contact the learning centre team for current programmes and dates.'],['Узнать об обучении','Իմանալ ուսուցման մասին','Ask about learning'],['Что хотите изучать и есть ли опыт работы с собаками?','Ի՞նչ եք ցանկանում սովորել և ունե՞ք շների հետ աշխատանքի փորձ։','What would you like to study, and do you have experience with dogs?'],
+    ['Забота, которой можно поделиться.','Հոգատարություն, որով կարելի է կիսվել։','Care worth sharing.'],['Хотите помочь собакам или предложить сотрудничество? Расскажите команде Top Dog о вашей идее.','Ցանկանո՞ւմ եք օգնել շներին կամ առաջարկել համագործակցություն։ Պատմեք Top Dog-ի թիմին ձեր գաղափարի մասին։','Would you like to help dogs or propose a collaboration? Share your idea with the Top Dog team.'],['Предложить помощь или совместную инициативу','Առաջարկել օգնություն կամ համատեղ նախաձեռնություն','Offer help or a joint initiative'],['Обсудить возможный формат участия','Քննարկել մասնակցության հնարավոր ձևաչափը','Discuss possible ways to take part'],['Уточнить организационные детали напрямую','Անմիջապես ճշտել կազմակերպչական մանրամասները','Clarify arrangements directly'],['Возможности участия обсудим лично с командой.','Մասնակցության հնարավորությունները կքննարկենք անձամբ թիմի հետ։','We’ll discuss participation possibilities directly with our team.'],['Обсудить участие','Քննարկել մասնակցությունը','Discuss participation'],['Расскажите, как хотели бы помочь или что предлагаете','Պատմեք՝ ինչպես եք ցանկանում օգնել կամ ինչ եք առաջարկում','Tell us how you’d like to help or what you propose'],
+    ['НАПРАВЛЕНИЕ','ՈՒՂՂՈՒԹՅՈՒՆ','DIRECTION'],['Здравствуйте, Top Dog!','Բարև, Top Dog։','Hello, Top Dog!'],['Меня интересует: ','Ինձ հետաքրքրում է՝ ','I’m interested in: '],['Помогите, пожалуйста, выбрать подходящую услугу.','Խնդրում եմ օգնեք ընտրել համապատասխան ծառայությունը։','Please help me choose a suitable service.'],['Заезд: ','Ժամանում՝ ','Arrival: '],['Выезд: ','Մեկնում՝ ','Departure: '],['Категория: ','Կատեգորիա՝ ','Category: '],['Дата выезда не может быть раньше даты заезда.','Մեկնելու ամսաթիվը չի կարող լինել ժամանման ամսաթվից առաջ։','Departure cannot be before arrival.'],['Укажите дату не раньше заезда.','Նշեք ժամանման ամսաթվից ոչ շուտ ամսաթիվ։','Choose a date on or after arrival.'],['Например: у нас щенок, нужна помощь с воспитанием','Օրինակ՝ մենք քոթոթ ունենք, դաստիարակության օգնություն է պետք','For example: we have a puppy and need help with training'],
+    ['Top Dog — на главную','Top Dog — գլխավոր էջ','Top Dog — home'],['Основная навигация','Հիմնական նավարկում','Main navigation'],['Открыть меню','Բացել ընտրացանկը','Open menu'],['Закрыть меню','Փակել ընտրացանկը','Close menu'],['Мобильная навигация','Բջջային նավարկում','Mobile navigation'],['Социальные сети','Սոցիալական ցանցեր','Social media'],['Язык сайта','Կայքի լեզուն','Website language'],['Иллюстрация собаки с мячом','Գնդակով շան նկարազարդում','Illustration of a dog with a ball'],['Категории размещения','Կացության կատեգորիաներ','Accommodation categories'],['Увеличить фотографию VIP-номера','Մեծացնել VIP սենյակի լուսանկարը','Enlarge the VIP room photo'],['VIP-номер гостиницы Top Dog со стеклянной дверью; внутри находится маленькая собака','Top Dog հյուրանոցի VIP սենյակ՝ ապակե դռնով և ներսում գտնվող փոքրիկ շնով','A VIP room at Top Dog with a glass door and a small dog inside'],['Позвонить в Top Dog','Զանգահարել Top Dog','Call Top Dog'],['Закрыть подробности','Փակել մանրամասները','Close service details'],['Закрыть форму обращения','Փակել դիմելու ձևը','Close contact form'],['Фотография VIP-номера Top Dog','Top Dog-ի VIP սենյակի լուսանկար','Top Dog VIP room photo'],['Закрыть фотографию','Փակել լուսանկարը','Close photo'],['VIP-номер гостиницы Top Dog','Top Dog հյուրանոցի VIP սենյակ','Top Dog VIP hotel room'],
+    ['Top Dog — дрессировка, гостиница, детский сад, груминг и другие направления. Выберите услугу и обсудите её с нашей командой.','Top Dog՝ վարժեցում, հյուրանոց, ցերեկային խնամք, գրումինգ և այլ ուղղություններ։ Ընտրեք ծառայությունը և քննարկեք այն մեր թիմի հետ։','Top Dog — training, hotel, daycare, grooming and more. Choose a service and talk to our team.'],
+    ['Для выбора направления включите JavaScript или свяжитесь с нами:','Ուղղությունն ընտրելու համար միացրեք JavaScript-ը կամ կապվեք մեզ հետ՝','Enable JavaScript to choose a service, or contact us:'],['. Все направления: дрессировка, гостиница, детский сад, дополнительные услуги, груминг, организация мероприятий, учебный центр, благотворительность.','։ Բոլոր ուղղությունները՝ վարժեցում, հյուրանոց, ցերեկային խնամք, լրացուցիչ ծառայություններ, գրումինգ, միջոցառումների կազմակերպում, ուսումնական կենտրոն, բարեգործություն։','. All services: training, hotel, daycare, additional services, grooming, events, learning centre and charity.']
+,
+["для вашей собаки.","ձեր շան համար։","for your dog."],
+["Больше возможностей для вас и вашей собаки","Ավելի շատ հնարավորություններ ձեզ և ձեր շան համար","More for you and your dog"],
+["Войти в клуб","Մուտք ակումբ","Club sign-in"],
+["В разработке","Մշակման փուլում","Coming soon"],
+["В одном кабинете можно будет следить за здоровьем и занятиями каждой собаки, смотреть отчёты о проживании и планировать визиты.","Մեկ անձնական էջում կկարողանաք հետևել յուրաքանչյուր շան առողջությանն ու պարապմունքներին, դիտել կացության հաշվետվությունները և պլանավորել այցելությունները։","In one account, you’ll be able to follow each dog’s health and training, see updates from their stay and plan visits."],
+["Здесь же появятся цифровая карта, купоны и клубные привилегии. Условия объявим перед запуском.","Այստեղ կլինեն նաև թվային քարտը, կտրոններն ու ակումբային արտոնությունները։ Պայմանները կհայտարարենք գործարկումից առաջ։","Your digital card, coupons and club benefits will be here too. We’ll announce the terms before launch."],
+["Посмотреть демо кабинета","Դիտել անձնական էջի օրինակը","Preview the member area"],
+["Демонстрационная карта","Քարտի նմուշ","Sample card"],
+["Закрыть","Փակել","Close"],
+["Наверх","Դեպի վեր","Back to top"],
+["Назад","Նախորդը","Previous"],
+["Вперёд","Հաջորդը","Next"],
+["Top Dog Club · Демо","Top Dog Club · Դեմո","Top Dog Club · Demo"],
+["Предпросмотр будущего кабинета. Вход и сохранение данных пока недоступны.","Ապագա անձնական էջի նախադիտում։ Մուտքն ու տվյալների պահպանումը դեռ հասանելի չեն։","Preview of the future member area. Sign-in and saving data aren’t available yet."],
+["Мои собаки","Իմ շները","My dogs"],
+["Собака 1","Շուն 1","Dog 1"],
+["Собака 2","Շուն 2","Dog 2"],
+["Разделы кабинета","Անձնական էջի բաժիններ","Account sections"],
+["Профиль","Անձնական էջ","Profile"],
+["Фото и кличка","Լուսանկար և անուն","Photo and name"],
+["Возраст и порода","Տարիք և ցեղատեսակ","Age and breed"],
+["Вес","Քաշ","Weight"],
+["Документы","Փաստաթղթեր","Documents"],
+["Здоровье","Առողջություն","Health"],
+["Вакцинации","Պատվաստումներ","Vaccinations"],
+["Напоминания о прививках","Պատվաստումների հիշեցումներ","Vaccination reminders"],
+["Визиты","Այցեր","Visits"],
+["Предстоящие записи","Առաջիկա գրանցումներ","Upcoming appointments"],
+["История услуг и посещений","Ծառայությունների և այցելությունների պատմություն","Service and visit history"],
+["Проживание","Կացություն","Stays"],
+["Номер и даты проживания","Սենյակ և կացության օրեր","Room and stay dates"],
+["Фото и видео от команды","Լուսանկարներ և տեսանյութեր թիմից","Photos and videos from the team"],
+["Обучение","Ուսուցում","Training"],
+["Занятия с кинологом","Պարապմունքներ կինոլոգի հետ","Sessions with a trainer"],
+["Прогресс по критериям программы","Առաջընթաց ըստ ծրագրի չափանիշների","Progress against programme criteria"],
+["Рекомендации кинолога","Կինոլոգի խորհուրդներ","Trainer’s recommendations"],
+["Оплаты","Վճարումներ","Payments"],
+["История платежей","Վճարումների պատմություն","Payment history"],
+["Абонементы","Բաժանորդագրություններ","Passes"],
+["Клуб","Ակումբ","Club"],
+["Цифровая карта","Թվային քարտ","Digital card"],
+["Купоны и привилегии","Կտրոններ և արտոնություններ","Coupons and benefits"],
+["Здесь появятся данные после запуска кабинета.","Տվյալներն այստեղ կհայտնվեն անձնական էջի գործարկումից հետո։","Details will appear here once the member area launches."],
+["Бронирование согласуем с вами лично.","Ամրագրումը կհամաձայնեցնենք անձամբ ձեզ հետ։","We’ll confirm the booking with you directly."],
+["Укажите даты заезда и выезда.","Նշեք ժամանման և մեկնելու օրերը։","Enter arrival and departure dates."],
+["Дата заезда уже прошла.","Ժամանման ամսաթիվն արդեն անցել է։","The arrival date is in the past."],
+["Дата выезда должна быть позже даты заезда.","Մեկնելու օրը պետք է լինի ժամանման օրվանից հետո։","Departure must be after arrival."],
+["К сообщению","Դեպի հաղորդագրություն","Go to message"],
+["Галерея","Պատկերասրահ","Gallery"],
+["Все фото","Բոլոր լուսանկարները","All photos"],
+["Все","Բոլորը","All"],
+["Отзывы","Կարծիքներ","Reviews"],
+["Главная","Գլխավոր","Home"],
+["Подробнее","Մանրամասն","Details"],
+["Условия и цены","Պայմաններ և գներ","Terms and prices"],
+["Чем отличаются номера?","Ինչո՞վ են տարբերվում համարները։","How do the rooms differ?"],
+["Как узнать точную стоимость?","Ինչպե՞ս իմանալ ճշգրիտ արժեքը։","How can I get an exact quote?"],
+["Стартовые цены указаны на страницах услуг. Точную стоимость назовём, когда обсудим формат и потребности собаки.","Սկզբնական գները նշված են ծառայությունների էջերում։ Ճշգրիտ արժեքը կասենք շան կարիքները և ձևաչափը քննարկելուց հետո։","Starting prices are listed on the service pages. We’ll confirm the total after discussing the format and your dog’s needs."],
+["Четыре категории на выбор","Կացության չորս տարբերակ","Four room categories"],
+["Проживание с персональным дог-ситтером","Կացություն անհատական դայակի հետ","Stay with a personal dog sitter"],
+["Обсудить условия","Քննարկել պայմանները","Discuss details"],
+["Моя карта","Իմ քարտը","My card"],
+["Накопительная карта","Կուտակային քարտ","Rewards card"],
+["Баллы","Միավորներ","Points"],
+["Баланс","Մնացորդ","Balance"],
+["Демо","Դեմո","Demo"],
+["Кабинет","Անձնական էջ","Member area"],
+["Карта и баллы","Քարտ և միավորներ","Card and points"],
+["Баллы можно будет обменять на услуги Top Dog.","Միավորները հնարավոր կլինի փոխանակել Top Dog-ի ծառայությունների հետ։","You’ll be able to redeem points for Top Dog services."],
+["Все баллы и услуги в этом примере условны. Реального начисления, списания и записи нет.","Այս օրինակի բոլոր միավորներն ու ծառայությունները պայմանական են։ Իրական կուտակում, գանձում կամ գրանցում չի կատարվում։","All points and rewards here are examples. No real points are earned or spent and no bookings are made."],
+["Добавить 100 демобаллов","Ավելացնել 100 ցուցադրական միավոր","Add 100 demo points"],
+["Сбросить пример","Վերակայել օրինակը","Reset demo"],
+["На что потратить баллы","Ինչի վրա ծախսել միավորները","Redeem points"],
+["История баллов","Միավորների պատմություն","Points history"],
+["Пример начисления","Կուտակման օրինակ","Sample credit"],
+["Выбрать","Ընտրել","Choose"],
+["Не хватает баллов","Միավորները չեն բավականացնում","More points needed"],
+["Хватает баллов","Բավարար միավորներ","Within balance"],
+["Подтвердить в демо","Հաստատել ցուցադրական ռեժիմում","Confirm in demo"],
+["Отмена","Չեղարկել","Cancel"],
+["Останется баллов","Միավորների մնացորդ","Remaining points"],
+["Демокупон добавлен","Ցուցադրական կտրոնը ավելացված է","Demo coupon added"],
+["Демокупоны","Ցուցադրական կտրոններ","Demo coupons"],
+["Выберите услугу в каталоге, чтобы увидеть здесь пример купона.","Ընտրեք ծառայություն ցանկից՝ այստեղ կտրոնի օրինակ տեսնելու համար։","Choose a service from the catalogue to see a sample coupon here."],
+["Купание","Լողացում","Bath"],
+["Групповое занятие","Խմբային պարապմունք","Group session"],
+["День в детском саду","Մեկ օր ցերեկային խնամքի կենտրոնում","Daycare visit"],
+["Все разделы","Բոլոր բաժինները","All sections"],
+["Клубная карта общая для всех собак в аккаунте.","Ակումբային քարտը ընդհանուր է հաշվի բոլոր շների համար։","One club card covers every dog in this account."],
+["Фото собаки","Շան լուսանկար","Dog photo"],
+["Будущая функция","Ապագա գործառույթ","Coming soon"],
+["Назад к клубу","Վերադառնալ ակումբ","Back to club"],
+["Собака у горного озера в Армении","Շունը Հայաստանում՝ լեռնային լճի ափին","Dog by a mountain lake in Armenia"],
+["Собаки на занятии","Շները պարապմունքի ժամանակ","Dogs in training"],
+["Собака на диване","Շունը բազմոցին","Dog on a sofa"],
+["Играющие собаки","Խաղացող շներ","Dogs at play"],
+["Уход за шерстью собаки","Շան մազածածկույթի խնամք","Dog coat care"],
+["Рассчитать стоимость","Հաշվել արժեքը","Calculate price"],
+["Предварительная стоимость","Մոտավոր արժեք","Estimated cost"],
+["Трансфер по Еревану в обе стороны — бесплатно.","Երևանում երկկողմանի տրանսֆերն անվճար է։","Free round-trip transfer within Yerevan."],
+["Трансфер по Еревану","Տրանսֆեր Երևանում","Yerevan transfer"],
+["Без трансфера","Առանց տրանսֆերի","No transfer"],
+["В одну сторону","Մեկ ուղղությամբ","One way"],
+["Туда и обратно","Երկու ուղղությամբ","Round trip"],
+["Проживание и трансфер","Կացություն և տրանսֆեր","Stay and transfer"],
+["Время для звонка","Զանգի ժամ","Callback time"]
+  ];
+  const dictionary=Object.fromEntries(rows.map(([ru,hy,en])=>[ru,{hy,en}]));
+  for(let i=1;i<=8;i++)dictionary['НАПРАВЛЕНИЕ 0'+i+' / 08']={hy:'ՈՒՂՂՈՒԹՅՈՒՆ 0'+i+' / 08',en:'DIRECTION 0'+i+' / 08'};
+  for(const name of ['Дрессировка','Детский сад','Дополнительные услуги','Груминг','Организация мероприятий','Учебный центр','Благотворительность']){
+    const base='Художественное изображение направления';
+    dictionary[base+': '+name]={hy:dictionary[base].hy+': '+dictionary[name].hy,en:dictionary[base].en+': '+dictionary[name].en};
+  }
+  const reverse=new Map();for(const [ru,values] of Object.entries(dictionary))for(const v of Object.values(values))if(!reverse.has(v))reverse.set(v,ru);
+  const canonical=value=>dictionary[value]?value:(reverse.get(value)||value);
+  let language='ru';
+  try{const query=new URLSearchParams(location.search).get('lang'),saved=localStorage.getItem('topdog-language');if(['hy','ru','en'].includes(query||saved))language=query||saved}catch{}
+  const t=source=>language==='ru'?source:(dictionary[source]?.[language]||source);
+  const textRecords=new WeakMap(),attrRecords=new WeakMap();
+  function apply(root=document.documentElement){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+      if(node.parentElement?.closest('script,style,textarea,[data-no-translate]'))continue;
+      const raw=node.nodeValue,trimmed=raw.trim();if(!trimmed)continue;
+      let record=textRecords.get(node);if(!record||raw!==record.last)record={source:canonical(trimmed),prefix:raw.match(/^\s*/)[0],suffix:raw.match(/\s*$/)[0]};
+      record.last=record.prefix+t(record.source)+record.suffix;node.nodeValue=record.last;textRecords.set(node,record);
+    }
+    const elements=[root,...root.querySelectorAll('[aria-label],[alt],[placeholder],meta[name="description"]')];
+    for(const el of elements)for(const attr of ['aria-label','alt','placeholder','content']){
+      if(attr==='content'&&!el.matches('meta[name="description"]'))continue;
+      if(!el.hasAttribute(attr))continue;
+      const value=el.getAttribute(attr),records=attrRecords.get(el)||{},old=records[attr];const source=old&&value===old.last?old.source:canonical(value);
+      const translated=t(source);el.setAttribute(attr,translated);records[attr]={source,last:translated};attrRecords.set(el,records);
+    }
+    document.documentElement.lang=language;
+  }
+  function setLanguage(value){if(!['ru','hy','en'].includes(value))return;language=value;try{localStorage.setItem('topdog-language',value)}catch{}apply()}
+  window.TopDogI18n={t,apply,setLanguage,get language(){return language},dictionary};
+})();
