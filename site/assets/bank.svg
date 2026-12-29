@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-112 -1240 1920 2560" preserveAspectRatio="none">
+  <!-- Mask in the coordinate system of the supplied photo. The feet, the
+       ground under them and the tail are kept together, including their shadows. -->
+  <defs>
+    <filter id="edge" x="-5%" y="-4%" width="110%" height="108%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.8"/>
+    </filter>
+    <filter id="rock" x="-35%" y="-80%" width="170%" height="260%">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <filter id="shore" x="-38%" y="-92%" width="176%" height="284%">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+  </defs>
+  <g fill="white">
+    <path filter="url(#shore)" opacity=".84" d="M68 1092Q205 996 358 967Q567 896 796 940L936 933Q969 973 894 1007Q818 1032 687 1082Q501 1109 302 1088L56 1142Z"/>
+    <path filter="url(#rock)" d="M59 1101Q150 1034 255 980Q336 958 427 935L557 898Q710 894 854 919L912 928Q944 951 903 969L772 1034Q695 1068 502 1040Q350 1017 219 1080L85 1122Z"/>
+    <path filter="url(#edge)" d="M464 860
+      C460 822 482 764 503 710 Q524 657 554 607
+      C596 544 645 480 704 435 Q719 424 726 409 Q744 382 772 374
+      L782 369 778 354 776 337 Q783 325 785 319 Q791 308 796 305
+      Q793 294 807 284 Q816 278 816 267 L808 247 801 221
+      C800 212 804 208 802 196 Q801 159 806 124 C808 102 816 93 826 93
+      C840 93 851 115 860 139 Q870 169 881 191 L914 193 933 192
+      Q938 146 978 104 C990 93 1000 99 1009 118 Q1022 148 1010 196
+      Q1011 218 1004 233 L999 253 991 271 Q988 288 990 304
+      C989 334 973 380 955 414 Q959 425 954 450
+      L956 475 954 484 957 522 Q958 544 944 570
+      Q932 612 909 639 Q904 650 880 676
+      C869 734 866 801 856 851 Q851 877 862 911
+      L879 931 899 960 Q891 975 875 976 L845 981
+      L811 997 791 1011 752 1035 657 1025 544 1023
+      L509 1007 438 1000 390 1007 264 1045 167 1075
+      Q138 1080 82 1107 Q96 1087 144 1065
+      L232 1009 Q266 979 324 968 Q406 949 449 923
+      L445 893 Q462 871 464 860Z
+      M792 785 L811 775 Q817 823 814 866 L806 919 765 928 Q774 893 780 844Z"
+      fill-rule="evenodd"/>
+  </g>
+</svg>

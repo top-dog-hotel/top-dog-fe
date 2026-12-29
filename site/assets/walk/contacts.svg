@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="360" viewBox="0 0 1250 360">
+ <title>TOPDOG · PETS HOTEL · SPA TRAINING · TOP-DOG.AM · +374 93 87 10 10</title>
+ <defs>
+  <linearGradient id="yellow" x2="0" y2="1">
+   <stop stop-color="#a29734"/><stop offset=".41" stop-color="#beb34b"/><stop offset=".76" stop-color="#a39838"/><stop offset="1" stop-color="#9b8f38"/>
+  </linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#a3a39d"/><stop offset=".68" stop-color="#afaeaa"/><stop offset="1" stop-color="#a5a39e"/></linearGradient>
+ </defs>
+ <path fill="url(#paper)" d="M0 0H1250V360H0Z"/>
+ <path fill="url(#yellow)" d="M224 0H916C844 57 828 234 930 360H190C362 266 340 61 224 0Z"/>
+ <g fill="#211f1e" stroke="#cac180" stroke-opacity=".75" stroke-width="3" paint-order="stroke fill" font-weight="700" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
+  <text x="590" y="108" font-size="84" textLength="483" lengthAdjust="spacingAndGlyphs">PETS HOTEL</text>
+  <text x="590" y="205" font-size="82" textLength="520" lengthAdjust="spacingAndGlyphs">SPA TRAINING</text>
+ </g>
+ <g transform="translate(850 0)">
+ <g transform="translate(67 38)">
+  <g fill="#c24b35"><rect width="57" height="45" y="3" rx="11"/><path d="M23 15V36L40 25Z" fill="#dfdcce"/></g>
+  <g transform="translate(68 4)" stroke="#ab5947" fill="none" stroke-width="4"><rect width="43" height="43" rx="12"/><circle cx="21.5" cy="21.5" r="10"/><circle cx="34" cy="10" r="1" fill="#ab5947"/></g>
+  <g transform="translate(118 0)"><circle cx="25" cy="25" r="24" fill="#354865"/><path d="M21 49V30H15V23H21V17Q21 7 31 7H37V14H33Q29 14 29 18V23H36L35 30H29V49Z" fill="#dbdbce"/></g>
+  <g transform="translate(171 0)"><circle cx="25" cy="25" r="24" fill="#58879e"/><path fill="#e5e5dc" d="M8 24 40 11 34 40 22 31 18 35 19 28 34 16 15 26Z"/></g>
+  <g transform="translate(225 1)" stroke="#54806d" fill="none"><path stroke-width="3.5" d="M3 46 6 35A21 21 0 1 1 14 43Z"/><path fill="#54806d" d="M13 12Q9 16 13 24Q19 34 29 35Q36 35 36 29L29 25 25 29Q20 27 17 21L20 18 17 12Z"/></g>
+ </g>
+ <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700" fill="#1f1e21">
+  <text x="202" y="164" font-size="46" textLength="267" lengthAdjust="spacingAndGlyphs">TOP-DOG.AM</text>
+  <text x="202" y="223" font-size="42" textLength="268" lengthAdjust="spacingAndGlyphs">+374 93 87 10 10</text>
+ </g>
+ </g>
+</svg>
